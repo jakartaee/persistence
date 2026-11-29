@@ -18,6 +18,7 @@ package ee.jakarta.tck.persistence.jpa40.callbacks;
 
 import jakarta.persistence.PreInsert;
 import jakarta.persistence.PostUpdate;
+import jakarta.persistence.PreUpdate;
 
 public class PackageCallbackListener {
 
@@ -32,5 +33,15 @@ public class PackageCallbackListener {
     @PostUpdate
     public void postUpdate(CallbackEntity entity) {
         CallbackEventLog.record("package-post-update");
+    }
+
+    @PreUpdate
+    public void preUpdate(CallbackBook book) {
+        CallbackEventLog.record("pre-update-" + book.getId());
+    }
+
+    @PostUpdate
+    public void postUpdate(CallbackBook book) {
+        CallbackEventLog.record("post-update-" + book.getId());
     }
 }

@@ -25,6 +25,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -35,6 +36,7 @@ public class Jpa40CallbacksClient extends PMClientBase {
     public JavaArchive createDeployment() throws Exception {
         String packageName = Jpa40CallbacksClient.class.getPackageName();
         String[] classes = {
+                packageName + ".CallbackBook",
                 packageName + ".CallbackEntity",
                 packageName + ".CallbackDerivedEntity",
                 packageName + ".CallbackEventLog",
@@ -161,6 +163,44 @@ public class Jpa40CallbacksClient extends PMClientBase {
         assertTrue(events.contains("annotated-post-update-callback-entity"));
         assertTrue(events.contains("package-post-update"));
         assertEquals("updated", titleById(4));
+    }
+
+    @Test
+    public void elementCollectionChangeInvokesUpdateListenersTest() {
+        var factory = getEntityManagerFactory();
+        factory.runInTransaction(em -> em.persist(new CallbackBook("book")));
+        CallbackEventLog.reset();
+
+        factory.runInTransaction(em -> em.find(CallbackBook.class, "book").getTags().add("fiction"));
+
+        var events = CallbackEventLog.events();
+        assertAll(
+                () -> assertTrue(events.contains("pre-update-book"), events::toString),
+                () -> assertTrue(events.contains("post-update-book"), events::toString));
+    }
+
+    @Test
+    public void associationChangeInvokesUpdateListenersOnlyOnOwnerTest() {
+        var factory = getEntityManagerFactory();
+        factory.runInTransaction(em -> {
+            em.persist(new CallbackBook("owner"));
+            em.persist(new CallbackBook("inverse"));
+        });
+        CallbackEventLog.reset();
+
+        factory.runInTransaction(em -> {
+            var owner = em.find(CallbackBook.class, "owner");
+            var inverse = em.find(CallbackBook.class, "inverse");
+            owner.getCitations().add(inverse);
+            inverse.getCitedBy().add(owner);
+        });
+
+        var events = CallbackEventLog.events();
+        assertAll(
+                () -> assertTrue(events.contains("pre-update-owner"), events::toString),
+                () -> assertTrue(events.contains("post-update-owner"), events::toString),
+                () -> assertFalse(events.contains("pre-update-inverse"), events::toString),
+                () -> assertFalse(events.contains("post-update-inverse"), events::toString));
     }
 
     /**
