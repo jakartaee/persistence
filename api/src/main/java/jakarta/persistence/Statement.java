@@ -495,10 +495,29 @@ public interface Statement extends Query {
     @Override
     Statement setParameters(@Nonnull Object... arguments);
 
+    /**
+     * Bind an argument to a parameter of the statement.
+     * @param argument The argument to bind
+     * @return the same statement instance
+     * @throws IllegalArgumentException if the argument does
+     *         not match a parameter of the statement
+     * @since 4.0
+     */
     @Nonnull
     @Override
     Statement setArgument(@Nonnull Parameter.Argument<?> argument);
 
+    /**
+     * Bind arguments to the parameters of the statement.
+     * @param arguments The arguments to bind
+     * @return the same statement instance
+     * @throws IllegalArgumentException if the number of arguments
+     *         is not exactly the same as the number of parameters,
+     *         if one of the arguments does not match a parameter of
+     *         the statement, or if multiple arguments are provided
+     *         for the same parameter
+     * @since 4.0
+     */
     @Nonnull
     @Override
     Statement setArguments(@Nonnull List<? extends Parameter.Argument<?>> arguments);
