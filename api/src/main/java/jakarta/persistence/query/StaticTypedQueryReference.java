@@ -197,8 +197,11 @@ public class StaticTypedQueryReference<R>
     @Override
     @Nonnull
     public List<Parameter<?>> getParameters() {
-        return arguments.stream().map(Argument::getParameter)
-                .collect(toCollection(ArrayList::new));
+        List<Parameter<?>> parameters = new ArrayList<>();
+        for (var argument : arguments) {
+            parameters.add(argument.getParameter());
+        }
+        return parameters;
     }
 
     @Nonnull
