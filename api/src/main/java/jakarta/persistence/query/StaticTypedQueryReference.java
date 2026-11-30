@@ -73,10 +73,13 @@ public class StaticTypedQueryReference<R>
      * @param resultType The result type of the query, the type of
      *                   the annotated member
      * @param arguments The arguments supplied to the parameters
-     *                  at runtime
+     *                  at runtime, ordered by the parameter
+     *                  declaration order
      * @param entityGraphName See {@link QueryOptions#entityGraph}
      * @param options All specified {@linkplain TypedQuery.Option options}
      * @param hints See {@link QueryOptions#hints}
+     * @throws IllegalArgumentException if the arguments are not
+     *         ordered by the parameter declaration order
      */
     public StaticTypedQueryReference(
             @Nonnull String queryName,
@@ -95,6 +98,14 @@ public class StaticTypedQueryReference<R>
         this.entityGraphName = entityGraphName;
         this.hints = hints;
         this.options = Set.of(options);
+        for (int index=1; index<=arguments.size(); index++) {
+            final Integer position =
+                    arguments.get(index - 1).getParameter().getPosition();
+            if ( position != null && position != index ) {
+                throw new IllegalArgumentException(
+                        "Argument " + index + " has position " + position);
+            }
+        }
     }
 
     /**
@@ -114,7 +125,10 @@ public class StaticTypedQueryReference<R>
      * @param resultType The result type of the query, the type of
      *                   the annotated member
      * @param arguments The arguments supplied to the parameters
-     *                  at runtime
+     *                  at runtime, ordered by the parameter
+     *                  declaration order
+     * @throws IllegalArgumentException if the arguments are not
+     *         ordered by the parameter declaration order
      */
     public StaticTypedQueryReference(
             @Nonnull String queryName,
