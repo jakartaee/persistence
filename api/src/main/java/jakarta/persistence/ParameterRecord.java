@@ -13,6 +13,7 @@ package jakarta.persistence;
 
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Internal implementation of {@link Parameter}.
@@ -28,6 +29,11 @@ import jakarta.annotation.Nullable;
 record ParameterRecord<T>
         (@Nonnull Class<T> type, @Nullable Integer position, @Nullable String name)
         implements Parameter<T> {
+
+    ParameterRecord {
+        requireNonNull(type, "type must not be null");
+    }
+
     @Nullable
     @Override
     public String getName() {

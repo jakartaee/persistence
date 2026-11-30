@@ -716,7 +716,7 @@ public interface Query {
      * @return the same query instance
      * @throws IllegalArgumentException if the number of arguments
      *         is not exactly the same as the number of parameters,
-     *         if one of arguments does not match a parameter of
+     *         if one of the arguments does not match a parameter of
      *         the query, or if multiple arguments are provided
      *         for the same parameter
      * @since 4.0

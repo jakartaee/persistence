@@ -134,7 +134,7 @@ public interface Parameter<T> {
      * Return a new {@link Argument} binding this parameter
      * to the given argument value.
      * @param argument the argument bound to this parameter
-     * @return a tuple entry
+     * @return the binding of this parameter to the given value
      * @since 4.0
      */
     @Nonnull
