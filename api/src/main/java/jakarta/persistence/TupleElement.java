@@ -19,8 +19,6 @@ package jakarta.persistence;
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 
-import static java.util.Objects.requireNonNull;
-
 /**
  * The {@code TupleElement} interface defines an element that is
  * returned in a query result tuple.
@@ -48,19 +46,4 @@ public interface TupleElement<X> {
     @Nullable
     String getAlias();
 
-    /**
-     * Determine whether the given alias has been
-     * assigned to this tuple element.
-     * @param alias an alias against which to compare the alias of the tuple element
-     * @return true if an alias has been assigned to
-     *         this element, and it matches the given
-     *         alias, or false otherwise
-     * @since 4.0
-     */
-    default boolean hasAlias(@Nonnull String alias) {
-        requireNonNull(alias, "given alias must not be null");
-        final var assignedAlias = getAlias();
-        return assignedAlias != null
-            && assignedAlias.equals(alias);
-    }
 }
