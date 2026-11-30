@@ -703,7 +703,7 @@ public interface Query {
      * Bind an argument to a parameter of the query.
      * @param argument The argument to bind
      * @return the same query instance
-     * @throws IllegalArgumentException if one of arguments does
+     * @throws IllegalArgumentException if the argument does
      *         not match a parameter of the query
      * @since 4.0
      */
