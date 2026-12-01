@@ -2190,13 +2190,23 @@ an RFC 4122 Universally Unique IDentifier.
 A `UUID` generator may be used to generate values for a primary key
 property or field of type `java.util.UUID` or `java.lang.String`.
 
-The `AUTO` value indicates that the persistence provider should pick
-an appropriate strategy given the type of the primary key property or
-field, and the capabilities of the particular database. In the case of
-a field or property of type `java.util.UUID` or `java.lang.String`,
-the `AUTO` strategy is equivalent to `UUID`. In the case of a field or
-property of type `java.lang.Long`, `java.lang.Integer`, `long`, or `int`,
-the `AUTO` strategy may select between `TABLE`, `SEQUENCE`, or `IDENTITY`.
+The semantics of the `AUTO` value depend on whether the `generator`
+member of `GeneratedValue` explicitly names a generator.
+
+- If the `generator` member of `GeneratedValue` explicitly names a
+  generator declared via `SequenceGenerator` or `TableGenerator`,
+  the `AUTO` strategy requires the persistence provider to use that
+  generator.
+
+- Otherwise, when no `generator` is explicitly specified, `AUTO`
+  indicates that the persistence provider should pick an appropriate
+  strategy given the type of the primary key property or field and
+  the capabilities of the particular database. In the case of a field
+  or property of type `java.util.UUID` or `java.lang.String`, the
+  `AUTO` strategy is equivalent to `UUID`. In the case of a field or
+  property of type `java.lang.Long`, `java.lang.Integer`, `long`, or
+  `int`, the `AUTO` strategy may select between `TABLE`, `SEQUENCE`,
+  or `IDENTITY`.
 
 The `AUTO` generation strategy may expect a database resource to exist,
 or it may attempt to create one. A vendor may provide documentation on

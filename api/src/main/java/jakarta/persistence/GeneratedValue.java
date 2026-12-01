@@ -65,6 +65,21 @@ public @interface GeneratedValue {
      * (Optional) The primary key generation strategy that
      * the persistence provider must use to generate the
      * annotated entity primary key.
+     * <p> The strategy defaults to {@link GenerationType#AUTO}.
+     * <ul>
+     * <li>If {@link #generator generator} explicitly names
+     *     a generator declared by {@link SequenceGenerator}
+     *     or {@link TableGenerator} annotation, {@code AUTO}
+     *     requires the persistence provider to use that
+     *     generator.
+     * <li>Otherwise, when no {@code generator} is explicitly
+     *     specified, {@code AUTO} indicates that the
+     *     persistence provider should
+     *     {@linkplain GenerationType#AUTO pick an appropriate
+     *     strategy} given the type of the primary key property
+     *     or field and the capabilities of the particular
+     *     database.
+     * </ul>
      */
     GenerationType strategy() default AUTO;
 
