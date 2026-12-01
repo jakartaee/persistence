@@ -329,6 +329,12 @@ public final class Persistence {
          * determine the scope of a persistence context for the purposes of dependency injection.
          */
         String PERSISTENCE_UNIT_BEAN_SCOPE = "jakarta.persistence.scope";
+
+        /**
+         * String specifying the default fetch type for one-to-one and many-to-one associations,
+         * which must be either {@link FetchType#EAGER EAGER} or {@link FetchType#LAZY LAZY}.
+         */
+        String PERSISTENCE_UNIT_DEFAULT_TO_ONE_FETCH_TYPE = "jakarta.persistence.defaultToOneFetchType";
     }
 
     /**
