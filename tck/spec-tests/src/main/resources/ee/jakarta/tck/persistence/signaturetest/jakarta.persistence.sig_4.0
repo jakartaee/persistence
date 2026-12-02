@@ -1439,6 +1439,7 @@ CLSS public abstract interface static jakarta.persistence.Persistence$UnitProper
 fld public final static java.lang.String PERSISTENCE_PROVIDER = "jakarta.persistence.provider"
 fld public final static java.lang.String PERSISTENCE_UNIT_BEAN_QUALIFIERS = "jakarta.persistence.qualifiers"
 fld public final static java.lang.String PERSISTENCE_UNIT_BEAN_SCOPE = "jakarta.persistence.scope"
+fld public final static java.lang.String PERSISTENCE_UNIT_DEFAULT_TO_ONE_FETCH_TYPE = "jakarta.persistence.defaultToOneFetchType"
 fld public final static java.lang.String PERSISTENCE_UNIT_JTA_DATASOURCE = "jakarta.persistence.jtaDataSource"
 fld public final static java.lang.String PERSISTENCE_UNIT_NON_JTA_DATASOURCE = "jakarta.persistence.nonJtaDataSource"
 fld public final static java.lang.String PERSISTENCE_UNIT_TRANSACTION_TYPE = "jakarta.persistence.transactionType"
