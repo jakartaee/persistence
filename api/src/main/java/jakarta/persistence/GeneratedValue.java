@@ -69,7 +69,7 @@ public @interface GeneratedValue {
      * <ul>
      * <li>If {@link #generator} explicitly names or defaults
      *     to a generator declared by {@link SequenceGenerator}
-     *     or {@link TableGenerator} annotation, {@code AUTO}
+     *     or {@link TableGenerator}, the {@code AUTO} strategy
      *     requires the persistence provider to use that
      *     generator.
      * <li>Otherwise, when no {@code generator} is explicitly
