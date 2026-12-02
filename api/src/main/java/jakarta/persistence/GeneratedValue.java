@@ -67,8 +67,8 @@ public @interface GeneratedValue {
      * annotated entity primary key.
      * <p> The strategy defaults to {@link GenerationType#AUTO}.
      * <ul>
-     * <li>If {@link #generator generator} explicitly names
-     *     a generator declared by {@link SequenceGenerator}
+     * <li>If {@link #generator} explicitly names or defaults
+     *     to a generator declared by {@link SequenceGenerator}
      *     or {@link TableGenerator} annotation, {@code AUTO}
      *     requires the persistence provider to use that
      *     generator.
