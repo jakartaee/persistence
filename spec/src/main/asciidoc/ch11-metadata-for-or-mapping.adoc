@@ -2193,10 +2193,10 @@ property or field of type `java.util.UUID` or `java.lang.String`.
 The semantics of the `AUTO` value depend on whether the `generator`
 member of `GeneratedValue` explicitly names a generator.
 
-- If the `generator` member of `GeneratedValue` explicitly names a
-  generator declared via `SequenceGenerator` or `TableGenerator`,
-  the `AUTO` strategy requires the persistence provider to use that
-  generator.
+- If the `generator` member of `GeneratedValue` explicitly names or
+  defaults to a generator declared via `SequenceGenerator` or
+  `TableGenerator`, the `AUTO` strategy requires the persistence
+  provider to use that generator.
 
 - Otherwise, when no `generator` is explicitly specified, `AUTO`
   indicates that the persistence provider should pick an appropriate
