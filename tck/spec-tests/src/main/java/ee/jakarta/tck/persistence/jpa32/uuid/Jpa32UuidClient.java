@@ -22,8 +22,12 @@ import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.UUID;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class Jpa32UuidClient extends PMClientBase {
 
@@ -57,5 +61,50 @@ public class Jpa32UuidClient extends PMClientBase {
         assertNotNull(entity.getId());
         assertEquals(entity.getId(), UuidPrePersistEntity.getPrePersistId());
         transaction.commit();
+    }
+
+    /**
+     * Tests a {@code UUID} used as a query parameter. The test verifies that
+     * an entity with a generated {@code UUID} primary key can be selected by
+     * comparing its id to a positional or a named {@code UUID} parameter, and
+     * that a {@code UUID} that matches no row returns an empty result.
+     */
+    @Test
+    public void uuidIdQueryParameterTest() {
+        EntityTransaction transaction = getEntityTransaction();
+        transaction.begin();
+        UuidPrePersistEntity first = new UuidPrePersistEntity("uuid-first");
+        UuidPrePersistEntity second = new UuidPrePersistEntity("uuid-second");
+        getEntityManager().persist(first);
+        getEntityManager().persist(second);
+        transaction.commit();
+        getEntityManager().clear();
+
+        UUID firstId = first.getId();
+        assertNotNull(firstId);
+
+        List<UuidPrePersistEntity> positional = getEntityManager()
+                .createQuery("SELECT e FROM Jpa32UuidPrePersistEntity e WHERE e.id = ?1",
+                        UuidPrePersistEntity.class)
+                .setParameter(1, firstId)
+                .getResultList();
+        assertEquals(1, positional.size());
+        assertEquals(firstId, positional.get(0).getId());
+        assertEquals("uuid-first", positional.get(0).getName());
+
+        List<UuidPrePersistEntity> named = getEntityManager()
+                .createQuery("SELECT e FROM Jpa32UuidPrePersistEntity e WHERE e.id = :id",
+                        UuidPrePersistEntity.class)
+                .setParameter("id", second.getId())
+                .getResultList();
+        assertEquals(1, named.size());
+        assertEquals("uuid-second", named.get(0).getName());
+
+        List<UuidPrePersistEntity> none = getEntityManager()
+                .createQuery("SELECT e FROM Jpa32UuidPrePersistEntity e WHERE e.id = ?1",
+                        UuidPrePersistEntity.class)
+                .setParameter(1, UUID.randomUUID())
+                .getResultList();
+        assertTrue(none.isEmpty());
     }
 }

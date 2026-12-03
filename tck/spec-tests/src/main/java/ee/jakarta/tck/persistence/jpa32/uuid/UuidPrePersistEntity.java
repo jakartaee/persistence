@@ -56,6 +56,10 @@ public class UuidPrePersistEntity {
         return id;
     }
 
+    public String getName() {
+        return name;
+    }
+
     public static UUID getPrePersistId() {
         return prePersistId;
     }
