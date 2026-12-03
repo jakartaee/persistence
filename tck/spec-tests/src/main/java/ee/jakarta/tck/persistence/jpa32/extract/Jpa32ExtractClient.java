@@ -246,8 +246,9 @@ public class Jpa32ExtractClient extends PMClientBase {
                 LocalDateTime.of(2022, 8, 15, 10, 30)));
         // the only row with a non-zero number of seconds, used to check
         // SECOND; its time attribute differs from the time part of its datetime
+        // in the minutes, so that no comparison depends on the seconds
         getEntityManager().persist(new ExtractEvent(5, "e5",
-                LocalDate.of(2024, 3, 10), LocalTime.of(8, 15),
+                LocalDate.of(2024, 3, 10), LocalTime.of(8, 16),
                 LocalDateTime.of(2024, 3, 10, 8, 15, 30)));
         transaction.commit();
         getEntityManager().clear();
