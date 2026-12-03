@@ -29,6 +29,8 @@ Added `get()` operation as an alternative to `find()`; added `findMultiple()` an
 
 Added `getResultCount()` to `TypedQuery`
 
+Added `createQuery(Class, BiConsumer)` to `EntityHandler` for creating a customized criteria query with a single entity root
+
 Added `registerResultParameter()` to `StoredProcedureQuery`
 
 For much improved type safety, overloaded `getResultList()`, `getSingleResult()`, and `getSingleResultOrNull()` on `StoredProcedureQuery`; added `registerParameter()`; and added an overload of `getOutputParameterValue()`
