@@ -73,9 +73,9 @@ public class Jpa32VersionClient extends PMClientBase {
     /**
      * Tests Jakarta Persistence 3.2 {@code LocalDateTime} version attribute
      * in a query. The test verifies that entities with a {@code LocalDateTime}
-     * version attribute can be selected by another attribute, with and without
-     * an {@code ORDER BY} clause, and that the version is populated on every
-     * returned entity.
+     * version attribute can be selected by another attribute and ordered by
+     * name, in ascending and descending order, and that the version is
+     * populated on every returned entity.
      */
     @Test
     public void localDateTimeVersionQueryTest() {
