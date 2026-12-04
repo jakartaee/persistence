@@ -13,7 +13,6 @@
 // Contributors:
 //     Gavin King      - 4.0
 //     Steve Ebersole  - 4.0
-//     Lenny Primak    - 4.0
 
 package jakarta.persistence;
 
@@ -23,13 +22,11 @@ import jakarta.persistence.criteria.CriteriaBuilder;
 import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.CriteriaSelect;
 import jakarta.persistence.criteria.CriteriaStatement;
-import jakarta.persistence.criteria.Root;
 import jakarta.persistence.metamodel.Metamodel;
 import jakarta.persistence.sql.ResultSetMapping;
 
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiConsumer;
 
 /**
  * Declares operations common to {@link EntityManager} and
@@ -757,64 +754,6 @@ public interface EntityHandler extends AutoCloseable {
      */
     @Nonnull
     <T> TypedQuery<T> createQuery(@Nonnull CriteriaSelect<T> selectQuery);
-
-    /**
-     * Create an instance of {@link TypedQuery} for executing a
-     * criteria query which selects instances of the given entity
-     * class, as restricted, ordered, or otherwise customized by
-     * the given function.
-     * <p>
-     * The function is called exactly once, before this method
-     * returns, with a new {@link CriteriaQuery} whose only root
-     * and selection is the given entity class, and with that
-     * {@link Root}. This method is equivalent to:
-     * {@snippet :
-     * CriteriaQuery<T> query = getCriteriaBuilder().createQuery(entityClass);
-     * Root<T> root = query.from(entityClass);
-     * query.select(root);
-     * criteria.accept(query, root);
-     * return createQuery(query);
-     * }
-     * <p>
-     * For example, a page of filtered and sorted results, along
-     * with the total number of results, may be obtained as follows:
-     * {@snippet :
-     * TypedQuery<Book> query =
-     *         em.createQuery(Book.class, (q, book) ->
-     *                 q.where(book.get(Book_.title).like(pattern))
-     *                  .orderBy(book.get(Book_.title).asc()));
-     * long total = query.getResultCount();
-     * List<Book> page =
-     *         query.setFirstResult(first)
-     *              .setMaxResults(pageSize)
-     *              .getResultList();
-     * }
-     * <p>
-     * Since the function receives everything it needs as arguments,
-     * it may be declared independently of any particular query and
-     * reused, and functions may be combined using
-     * {@link BiConsumer#andThen(BiConsumer)}.
-     *
-     * @param entityClass The entity class which is the root and
-     *                    result type of the query
-     * @param criteria A function which customizes the query
-     * @param <T> The entity type
-     * @return An instance of {@link TypedQuery} which may be used
-     *         to execute the customized query
-     * @throws IllegalArgumentException if the given class is not
-     *         an entity class, or if the customized criteria
-     *         query is found to be invalid
-     * @since 4.0
-     */
-    @Nonnull
-    default <T> TypedQuery<T> createQuery(@Nonnull Class<T> entityClass,
-                                          @Nonnull BiConsumer<? super CriteriaQuery<T>, ? super Root<T>> criteria) {
-        final CriteriaQuery<T> query = getCriteriaBuilder().createQuery(entityClass);
-        final Root<T> root = query.from(entityClass);
-        query.select(root);
-        criteria.accept(query, root);
-        return createQuery(query);
-    }
 
     /**
      * Create an instance of {@link Statement} for executing a

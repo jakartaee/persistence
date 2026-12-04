@@ -176,6 +176,25 @@ Root<Customer> customer = q.from(Customer.class);
 q.select(customer);
 ----
 
+A query which selects instances of a single
+entity class may be created and customized in one step by passing the
+entity class and a function to the `createQuery` method of
+`CriteriaBuilder`. The function is called with a new `CriteriaQuery`
+object whose only root and selection is the given entity class, and
+with that `Root`.
+
+[source,java]
+----
+CriteriaQuery<Customer> q =
+        cb.createQuery(Customer.class, (query, c) ->
+                query.where(c.get(Customer_.address).get(Address_.city).equalTo("Chicago"))
+                     .orderBy(c.get(Customer_.name).asc()));
+----
+
+Such a function does not depend on any
+particular `CriteriaQuery` instance, and may therefore be reused to
+customize any number of queries with the same root entity class.
+
 ==== Joins [[a10643]]
 
 The `join` methods of the `From` interface
@@ -1810,25 +1829,6 @@ modified `CriteriaQuery`, `CriteriaUpdate`, or `CriteriaDelete` object
 is passed to the `createQuery` method, the persistence provider must
 ensure that a new executable query object is created and returned that
 reflects the semantics of the changed query definition.
-
-A query which selects instances of a single
-entity class may be created and customized in one step by passing the
-entity class and a function to the `createQuery` method of
-`EntityHandler`. The function is called with a new `CriteriaQuery`
-object whose only root and selection is the given entity class, and
-with that `Root`.
-
-[source,java]
-----
-TypedQuery<Customer> query =
-        em.createQuery(Customer.class, (q, c) ->
-                q.where(c.get(Customer_.address).get(Address_.city).equalTo("Chicago"))
-                 .orderBy(c.get(Customer_.name).asc()));
-----
-
-Such a function does not depend on any
-particular `CriteriaQuery` instance, and may therefore be reused to
-customize any number of queries with the same root entity class.
 
 `CriteriaQuery`, `CriteriaUpdate`, and
 `CriteriaDelete` objects must be serializable. A persistence vendor is
