@@ -14,6 +14,7 @@
 //     Gavin King           - 4.0
 //     Christian Beikov     - 4.0
 //     Henrique Dias Campos - 4.0
+//     Lenny Primak         - 4.0
 //     Gavin King           - 3.2
 //     Linda DeMichiel      - 2.1
 //     Linda DeMichiel      - 2.0
@@ -27,6 +28,7 @@ import java.math.BigInteger;
 import java.time.temporal.Temporal;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import jakarta.persistence.AttributeConverter;
@@ -239,6 +241,55 @@ public interface CriteriaBuilder {
      */
     @Nonnull
     CriteriaQuery<?> createQuery(@Nonnull String jpql);
+
+    /**
+     * Create a {@link CriteriaQuery} object which selects
+     * instances of the given entity class, as restricted,
+     * ordered, or otherwise customized by the given function.
+     * <p>
+     * The function is called exactly once, before this method
+     * returns, with a new {@link CriteriaQuery} whose only root
+     * and selection is the given entity class, and with that
+     * {@link Root}. This method is equivalent to:
+     * {@snippet :
+     * CriteriaQuery<T> query = createQuery(entityClass);
+     * Root<T> root = query.from(entityClass);
+     * query.select(root);
+     * criteria.accept(query, root);
+     * return query;
+     * }
+     * <p>
+     * For example:
+     * {@snippet :
+     * CriteriaQuery<Book> query =
+     *         builder.createQuery(Book.class, (q, book) ->
+     *                 q.where(book.get(Book_.title).like(pattern))
+     *                  .orderBy(book.get(Book_.title).asc()));
+     * }
+     * <p>
+     * Since the function receives everything it needs as arguments,
+     * it may be declared independently of any particular query and
+     * reused, and functions may be combined using
+     * {@link BiConsumer#andThen(BiConsumer)}.
+     *
+     * @param entityClass The entity class which is the root and
+     *                    result type of the query
+     * @param criteria A function which customizes the query
+     * @param <T> The entity type
+     * @return criteria query object
+     * @throws IllegalArgumentException if the given class is not
+     *         an entity class
+     * @since 4.0
+     */
+    @Nonnull
+    default <T> CriteriaQuery<T> createQuery(@Nonnull Class<T> entityClass,
+                                             @Nonnull BiConsumer<? super CriteriaQuery<T>, ? super Root<T>> criteria) {
+        final CriteriaQuery<T> query = createQuery(entityClass);
+        final Root<T> root = query.from(entityClass);
+        query.select(root);
+        criteria.accept(query, root);
+        return query;
+    }
 
     /**
      * Create a {@link CriteriaQuery} object that returns a

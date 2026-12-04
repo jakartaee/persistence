@@ -176,6 +176,25 @@ Root<Customer> customer = q.from(Customer.class);
 q.select(customer);
 ----
 
+A query which selects instances of a single
+entity class may be created and customized in one step by passing the
+entity class and a function to the `createQuery` method of
+`CriteriaBuilder`. The function is called with a new `CriteriaQuery`
+object whose only root and selection is the given entity class, and
+with that `Root`.
+
+[source,java]
+----
+CriteriaQuery<Customer> q =
+        cb.createQuery(Customer.class, (query, c) ->
+                query.where(c.get(Customer_.address).get(Address_.city).equalTo("Chicago"))
+                     .orderBy(c.get(Customer_.name).asc()));
+----
+
+Such a function does not depend on any
+particular `CriteriaQuery` instance, and may therefore be reused to
+customize any number of queries with the same root entity class.
+
 ==== Joins [[a10643]]
 
 The `join` methods of the `From` interface
@@ -1800,6 +1819,21 @@ A criteria query is executed by passing the
 executable `TypedQuery` object (or, in the case of `CriteriaUpdate` and
 `CriteriaDelete`, a `Query` object), which can then be passed to one of
 the query execution methods of the `TypedQuery` or `Query` interface.
+
+Alternatively, the `executeIn` method of
+`CriteriaQuery` may be passed the `EntityManager` to create the
+executable `TypedQuery` object, which allows a query to be created,
+customized, and executed in one expression.
+
+[source,java]
+----
+List<Customer> customers =
+        em.getCriteriaBuilder()
+          .createQuery(Customer.class, (query, c) ->
+                  query.where(c.get(Customer_.address).get(Address_.city).equalTo("Chicago")))
+          .executeIn(em)
+          .getResultList();
+----
 
 A `CriteriaQuery`, `CriteriaUpdate`, or
 `CriteriaDelete` object may be further modified after an executable
