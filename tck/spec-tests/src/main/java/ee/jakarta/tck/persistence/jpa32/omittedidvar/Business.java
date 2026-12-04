@@ -28,12 +28,15 @@ import jakarta.persistence.Id;
 public class Business {
 
     @Id
-    public int id;
+    private int id;
 
-    public String name;
+    private String name;
 
     @Embedded
-    public Location location;
+    private Location location;
+
+    public Business() {
+    }
 
     public static Business of(int id, String city, String state, int zip, int houseNum, String name) {
         Business inst = new Business();
@@ -41,5 +44,29 @@ public class Business {
         inst.name = name;
         inst.location = new Location(new Address(city, state, zip, houseNum));
         return inst;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Location getLocation() {
+        return location;
+    }
+
+    public void setLocation(Location location) {
+        this.location = location;
     }
 }

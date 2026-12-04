@@ -25,12 +25,20 @@ import jakarta.persistence.Embedded;
 public class Location {
 
     @Embedded
-    public Address address;
+    private Address address;
 
     public Location() {
     }
 
     public Location(Address address) {
+        this.address = address;
+    }
+
+    public Address getAddress() {
+        return address;
+    }
+
+    public void setAddress(Address address) {
         this.address = address;
     }
 }

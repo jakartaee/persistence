@@ -23,15 +23,31 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 public class AccountId {
 
-    public long accountNum;
+    private long accountNum;
 
-    public long routingNum;
+    private long routingNum;
 
     public AccountId() {
     }
 
     public AccountId(long accountNum, long routingNum) {
         this.accountNum = accountNum;
+        this.routingNum = routingNum;
+    }
+
+    public long getAccountNum() {
+        return accountNum;
+    }
+
+    public void setAccountNum(long accountNum) {
+        this.accountNum = accountNum;
+    }
+
+    public long getRoutingNum() {
+        return routingNum;
+    }
+
+    public void setRoutingNum(long routingNum) {
         this.routingNum = routingNum;
     }
 }

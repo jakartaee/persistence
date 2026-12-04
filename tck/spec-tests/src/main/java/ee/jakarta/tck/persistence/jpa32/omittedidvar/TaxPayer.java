@@ -24,19 +24,18 @@ import jakarta.persistence.Id;
 
 /**
  * Entity with an element collection of embeddables, used to verify the
- * IS NOT EMPTY collection comparison and the handling of positional
- * parameters that the query does not declare.
+ * IS NOT EMPTY collection comparison with the identification variable omitted.
  */
 @Entity
 public class TaxPayer {
 
     @Id
-    public long ssn;
+    private long ssn;
 
-    public float income;
+    private float income;
 
     @ElementCollection
-    public Set<AccountId> bankAccounts;
+    private Set<AccountId> bankAccounts;
 
     public TaxPayer() {
     }
@@ -48,5 +47,29 @@ public class TaxPayer {
         for (AccountId account : bankAccounts) {
             this.bankAccounts.add(account);
         }
+    }
+
+    public long getSsn() {
+        return ssn;
+    }
+
+    public void setSsn(long ssn) {
+        this.ssn = ssn;
+    }
+
+    public float getIncome() {
+        return income;
+    }
+
+    public void setIncome(float income) {
+        this.income = income;
+    }
+
+    public Set<AccountId> getBankAccounts() {
+        return bankAccounts;
+    }
+
+    public void setBankAccounts(Set<AccountId> bankAccounts) {
+        this.bankAccounts = bankAccounts;
     }
 }

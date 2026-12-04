@@ -33,16 +33,16 @@ public class Rebate {
     }
 
     @Id
-    public Integer id;
+    private Integer id;
 
-    public double amount;
+    private double amount;
 
-    public String customerId;
+    private String customerId;
 
-    public Status status;
+    private Status status;
 
     @Version
-    public Integer version;
+    private Integer version;
 
     public Rebate() {
     }
@@ -62,5 +62,45 @@ public class Rebate {
         inst.customerId = customerId;
         inst.status = status;
         return inst;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public void setId(Integer id) {
+        this.id = id;
+    }
+
+    public double getAmount() {
+        return amount;
+    }
+
+    public void setAmount(double amount) {
+        this.amount = amount;
+    }
+
+    public String getCustomerId() {
+        return customerId;
+    }
+
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public Integer getVersion() {
+        return version;
+    }
+
+    public void setVersion(Integer version) {
+        this.version = version;
     }
 }

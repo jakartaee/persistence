@@ -27,11 +27,14 @@ import jakarta.persistence.Id;
 public class Coordinate {
 
     @Id
-    public String id;
+    private String id;
 
-    public double x;
+    private double x;
 
-    public float y;
+    private float y;
+
+    public Coordinate() {
+    }
 
     public static Coordinate of(String id, double x, float y) {
         Coordinate c = new Coordinate();
@@ -39,5 +42,29 @@ public class Coordinate {
         c.x = x;
         c.y = y;
         return c;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public void setX(double x) {
+        this.x = x;
+    }
+
+    public float getY() {
+        return y;
+    }
+
+    public void setY(float y) {
+        this.y = y;
     }
 }

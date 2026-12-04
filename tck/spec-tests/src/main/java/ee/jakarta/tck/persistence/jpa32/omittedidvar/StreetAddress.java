@@ -30,17 +30,41 @@ import jakarta.persistence.FetchType;
 public class StreetAddress {
 
     @ElementCollection(fetch = FetchType.EAGER)
-    public List<String> recipientInfo = new ArrayList<>();
+    private List<String> recipientInfo = new ArrayList<>();
 
-    public int houseNumber;
+    private int houseNumber;
 
-    public String streetName;
+    private String streetName;
 
     public StreetAddress() {
     }
 
     public StreetAddress(int houseNumber, String streetName) {
         this.houseNumber = houseNumber;
+        this.streetName = streetName;
+    }
+
+    public List<String> getRecipientInfo() {
+        return recipientInfo;
+    }
+
+    public void setRecipientInfo(List<String> recipientInfo) {
+        this.recipientInfo = recipientInfo;
+    }
+
+    public int getHouseNumber() {
+        return houseNumber;
+    }
+
+    public void setHouseNumber(int houseNumber) {
+        this.houseNumber = houseNumber;
+    }
+
+    public String getStreetName() {
+        return streetName;
+    }
+
+    public void setStreetName(String streetName) {
         this.streetName = streetName;
     }
 }

@@ -5,7 +5,7 @@
  * terms of the Eclipse Public License v. 2.0, which is available at
  * http://www.eclipse.org/legal/epl-2.0.
  *
- * This Source Code may also be made available under the following Secondary
+ * This Source Code may also be voluntary and available under the following Secondary
  * Licenses when the conditions for such availability set forth in the
  * Eclipse Public License v. 2.0 are satisfied: GNU General Public License,
  * version 2 with the GNU Classpath Exception, which is available at
@@ -25,16 +25,32 @@ import jakarta.persistence.Embeddable;
 public class Door {
 
     @Column(name = "GARAGE_DOOR_HEIGHT")
-    public double height;
+    private double height;
 
     @Column(name = "GARAGE_DOOR_WIDTH")
-    public double width;
+    private double width;
 
     public Door() {
     }
 
     public Door(double height, double width) {
         this.height = height;
+        this.width = width;
+    }
+
+    public double getHeight() {
+        return height;
+    }
+
+    public void setHeight(double height) {
+        this.height = height;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double width) {
         this.width = width;
     }
 }

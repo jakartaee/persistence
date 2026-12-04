@@ -27,13 +27,16 @@ import jakarta.persistence.Id;
 public class AsciiCharacter {
 
     @Id
-    public long id;
+    private long id;
 
-    public int numericValue;
+    private int numericValue;
 
-    public String hexadecimal;
+    private String hexadecimal;
 
-    public char thisCharacter;
+    private char thisCharacter;
+
+    public AsciiCharacter() {
+    }
 
     public static AsciiCharacter of(int numericValue) {
         AsciiCharacter inst = new AsciiCharacter();
@@ -42,5 +45,37 @@ public class AsciiCharacter {
         inst.hexadecimal = Integer.toHexString(numericValue);
         inst.thisCharacter = (char) numericValue;
         return inst;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public int getNumericValue() {
+        return numericValue;
+    }
+
+    public void setNumericValue(int numericValue) {
+        this.numericValue = numericValue;
+    }
+
+    public String getHexadecimal() {
+        return hexadecimal;
+    }
+
+    public void setHexadecimal(String hexadecimal) {
+        this.hexadecimal = hexadecimal;
+    }
+
+    public char getThisCharacter() {
+        return thisCharacter;
+    }
+
+    public void setThisCharacter(char thisCharacter) {
+        this.thisCharacter = thisCharacter;
     }
 }

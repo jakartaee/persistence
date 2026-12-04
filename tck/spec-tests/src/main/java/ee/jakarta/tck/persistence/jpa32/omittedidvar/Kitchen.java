@@ -24,17 +24,33 @@ import jakarta.persistence.Embeddable;
 @Embeddable
 public class Kitchen {
 
-    @Column(name = "KITCHEN_LENGTH")
-    public double length;
+    @Column(name = "KITCHEN_DEPTH")
+    private double depth;
 
     @Column(name = "KITCHEN_WIDTH")
-    public double width;
+    private double width;
 
     public Kitchen() {
     }
 
-    public Kitchen(double length, double width) {
-        this.length = length;
+    public Kitchen(double depth, double width) {
+        this.depth = depth;
+        this.width = width;
+    }
+
+    public double getDepth() {
+        return depth;
+    }
+
+    public void setDepth(double depth) {
+        this.depth = depth;
+    }
+
+    public double getWidth() {
+        return width;
+    }
+
+    public void setWidth(double width) {
         this.width = width;
     }
 }

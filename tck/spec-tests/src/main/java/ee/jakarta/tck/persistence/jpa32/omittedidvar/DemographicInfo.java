@@ -30,15 +30,18 @@ import jakarta.persistence.Id;
 public class DemographicInfo {
 
     @Id
-    public long id;
+    private long id;
 
-    public int yearCollected;
+    private int yearCollected;
 
-    public BigDecimal publicDebt;
+    private BigDecimal publicDebt;
 
-    public BigDecimal intragovernmentalDebt;
+    private BigDecimal intragovernmentalDebt;
 
-    public BigInteger numFullTimeWorkers;
+    private BigInteger numFullTimeWorkers;
+
+    public DemographicInfo() {
+    }
 
     public static DemographicInfo of(long id, int yearCollected, long numFullTimeWorkers,
                                      double intragovernmentalDebt, double publicDebt) {
@@ -49,5 +52,45 @@ public class DemographicInfo {
         inst.intragovernmentalDebt = BigDecimal.valueOf(intragovernmentalDebt);
         inst.publicDebt = BigDecimal.valueOf(publicDebt);
         return inst;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public int getYearCollected() {
+        return yearCollected;
+    }
+
+    public void setYearCollected(int yearCollected) {
+        this.yearCollected = yearCollected;
+    }
+
+    public BigDecimal getPublicDebt() {
+        return publicDebt;
+    }
+
+    public void setPublicDebt(BigDecimal publicDebt) {
+        this.publicDebt = publicDebt;
+    }
+
+    public BigDecimal getIntragovernmentalDebt() {
+        return intragovernmentalDebt;
+    }
+
+    public void setIntragovernmentalDebt(BigDecimal intragovernmentalDebt) {
+        this.intragovernmentalDebt = intragovernmentalDebt;
+    }
+
+    public BigInteger getNumFullTimeWorkers() {
+        return numFullTimeWorkers;
+    }
+
+    public void setNumFullTimeWorkers(BigInteger numFullTimeWorkers) {
+        this.numFullTimeWorkers = numFullTimeWorkers;
     }
 }

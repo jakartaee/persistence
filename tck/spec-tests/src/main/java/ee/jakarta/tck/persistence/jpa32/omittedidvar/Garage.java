@@ -26,16 +26,32 @@ import jakarta.persistence.Embedded;
 public class Garage {
 
     @Column(name = "GARAGE_AREA")
-    public double area;
+    private double area;
 
     @Embedded
-    public Door door;
+    private Door door;
 
     public Garage() {
     }
 
     public Garage(double area, Door door) {
         this.area = area;
+        this.door = door;
+    }
+
+    public double getArea() {
+        return area;
+    }
+
+    public void setArea(double area) {
+        this.area = area;
+    }
+
+    public Door getDoor() {
+        return door;
+    }
+
+    public void setDoor(Door door) {
         this.door = door;
     }
 }

@@ -20,32 +20,66 @@ import jakarta.persistence.Id;
 
 /**
  * Simple entity used to verify JPQL arithmetic expressions in UPDATE SET
- * clauses where field names (length, width, height) share names with JPQL
- * built-in string functions.
+ * clauses.
  */
 @Entity
 public class Box {
 
     @Id
-    public String boxIdentifier;
+    private String boxIdentifier;
 
-    public int length;
+    private int depth;
 
-    public int width;
+    private int width;
 
-    public int height;
+    private int height;
 
-    public static Box of(String id, int length, int width, int height) {
+    public Box() {
+    }
+
+    public static Box of(String id, int depth, int width, int height) {
         Box box = new Box();
         box.boxIdentifier = id;
-        box.length = length;
+        box.depth = depth;
         box.width = width;
         box.height = height;
         return box;
     }
 
+    public String getBoxIdentifier() {
+        return boxIdentifier;
+    }
+
+    public void setBoxIdentifier(String boxIdentifier) {
+        this.boxIdentifier = boxIdentifier;
+    }
+
+    public int getDepth() {
+        return depth;
+    }
+
+    public void setDepth(int depth) {
+        this.depth = depth;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public void setWidth(int width) {
+        this.width = width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public void setHeight(int height) {
+        this.height = height;
+    }
+
     @Override
     public String toString() {
-        return "Box(" + boxIdentifier + "):" + length + "x" + width + "x" + height;
+        return "Box(" + boxIdentifier + "):" + depth + "x" + width + "x" + height;
     }
 }

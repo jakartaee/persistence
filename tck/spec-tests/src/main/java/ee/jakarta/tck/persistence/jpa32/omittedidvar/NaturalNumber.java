@@ -31,11 +31,14 @@ public class NaturalNumber {
     }
 
     @Id
-    public long id; // the value itself
+    private long id; // the value itself
 
-    public boolean isOdd;
+    private boolean isOdd;
 
-    public NumberType numType;
+    private NumberType numType;
+
+    public NaturalNumber() {
+    }
 
     public static NaturalNumber of(int value, boolean isOdd, NumberType numType) {
         NaturalNumber inst = new NaturalNumber();
@@ -43,5 +46,29 @@ public class NaturalNumber {
         inst.isOdd = isOdd;
         inst.numType = numType;
         return inst;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+    public boolean isOdd() {
+        return isOdd;
+    }
+
+    public void setOdd(boolean isOdd) {
+        this.isOdd = isOdd;
+    }
+
+    public NumberType getNumType() {
+        return numType;
+    }
+
+    public void setNumType(NumberType numType) {
+        this.numType = numType;
     }
 }

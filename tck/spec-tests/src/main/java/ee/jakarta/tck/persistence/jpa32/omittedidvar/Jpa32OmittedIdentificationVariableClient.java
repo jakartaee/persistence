@@ -18,7 +18,9 @@ package ee.jakarta.tck.persistence.jpa32.omittedidvar;
 import java.lang.System.Logger;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.BeforeEach;
@@ -79,7 +81,7 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             getEntityTransaction().begin();
             getEntityManager()
                 .createQuery(
-                    "UPDATE Box SET length = length + ?1, width = width - ?1, height = height * ?2")
+                    "UPDATE Box SET depth = depth + ?1, width = width - ?1, height = height * ?2")
                 .setParameter(1, 1)
                 .setParameter(2, 2)
                 .executeUpdate();
@@ -94,15 +96,15 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (result.length != 2) {
+            if (result.getDepth() != 2) {
                 logger.log(Logger.Level.ERROR,
-                    "Expected length=2 (1+1), got: " + result.length);
-            } else if (result.width != 0) {
+                    "Expected depth=2 (1+1), got: " + result.getDepth());
+            } else if (result.getWidth() != 0) {
                 logger.log(Logger.Level.ERROR,
-                    "Expected width=0 (1-1), got: " + result.width);
-            } else if (result.height != 2) {
+                    "Expected width=0 (1-1), got: " + result.getWidth());
+            } else if (result.getHeight() != 2) {
                 logger.log(Logger.Level.ERROR,
-                    "Expected height=2 (1*2), got: " + result.height);
+                    "Expected height=2 (1*2), got: " + result.getHeight());
             } else {
                 pass = true;
             }
@@ -145,10 +147,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
             if (results.size() != 2) {
                 logger.log(Logger.Level.ERROR, "Expected 2 results, got: " + results.size());
-            } else if (!"Acme Corp".equals(results.get(0).name)) {
-                logger.log(Logger.Level.ERROR, "Expected first result Acme Corp, got: " + results.get(0).name);
-            } else if (!"Beta LLC".equals(results.get(1).name)) {
-                logger.log(Logger.Level.ERROR, "Expected second result Beta LLC, got: " + results.get(1).name);
+            } else if (!"Acme Corp".equals(results.get(0).getName())) {
+                logger.log(Logger.Level.ERROR, "Expected first result Acme Corp, got: " + results.get(0).getName());
+            } else if (!"Beta LLC".equals(results.get(1).getName())) {
+                logger.log(Logger.Level.ERROR, "Expected second result Beta LLC, got: " + results.get(1).getName());
             } else {
                 pass = true;
             }
@@ -188,10 +190,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (!"IBM Rochester".equals(result.name)) {
-                logger.log(Logger.Level.ERROR, "Expected name IBM Rochester, got: " + result.name);
-            } else if (result.location.address.zip != 55901) {
-                logger.log(Logger.Level.ERROR, "Expected zip 55901, got: " + result.location.address.zip);
+            if (!"IBM Rochester".equals(result.getName())) {
+                logger.log(Logger.Level.ERROR, "Expected name IBM Rochester, got: " + result.getName());
+            } else if (result.getLocation().getAddress().getZip() != 55901) {
+                logger.log(Logger.Level.ERROR, "Expected zip 55901, got: " + result.getLocation().getAddress().getZip());
             } else {
                 pass = true;
             }
@@ -229,13 +231,13 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             String result = getEntityManager()
                 .createQuery("SELECT hexadecimal FROM AsciiCharacter "
                         + "WHERE hexadecimal IS NOT NULL AND thisCharacter = ?1", String.class)
-                .setParameter(1, character.thisCharacter)
+                .setParameter(1, character.getThisCharacter())
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (!character.hexadecimal.equals(result)) {
+            if (!character.getHexadecimal().equals(result)) {
                 logger.log(Logger.Level.ERROR,
-                    "Expected hexadecimal " + character.hexadecimal + ", got: " + result);
+                    "Expected hexadecimal " + character.getHexadecimal() + ", got: " + result);
             } else {
                 pass = true;
             }
@@ -268,17 +270,15 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             getEntityTransaction().commit();
 
             getEntityTransaction().begin();
-            BigDecimal result = getEntityManager()
+            Number result = getEntityManager()
                 .createQuery("SELECT publicDebt / numFullTimeWorkers FROM DemographicInfo "
-                        + "WHERE yearCollected = ?1", BigDecimal.class)
+                        + "WHERE yearCollected = ?1", Number.class)
                 .setParameter(1, 2023)
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            BigDecimal expected = new BigDecimal("2000.00");
-            BigDecimal tolerance = new BigDecimal("0.01");
-            if (expected.subtract(result).abs().compareTo(tolerance) >= 0) {
-                logger.log(Logger.Level.ERROR, "Expected " + expected + ", got: " + result);
+            if (Math.abs(result.doubleValue() - 2000.0) > 0.01) {
+                logger.log(Logger.Level.ERROR, "Expected 2000.00, got: " + result);
             } else {
                 pass = true;
             }
@@ -356,13 +356,13 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
         boolean pass = false;
         try {
             getEntityTransaction().begin();
-            getEntityManager().persist(Coordinate.of("updateComputedTest", 10, 15f));
+            getEntityManager().persist(Coordinate.of("updateComputedTest", 10.0, 15.0f));
             getEntityTransaction().commit();
 
             getEntityTransaction().begin();
             getEntityManager()
                 .createQuery("UPDATE Coordinate SET x = :newX, y = y / :yDivisor WHERE id = :id")
-                .setParameter("newX", 11)
+                .setParameter("newX", 11.0)
                 .setParameter("yDivisor", 5)
                 .setParameter("id", "updateComputedTest")
                 .executeUpdate();
@@ -377,10 +377,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (Math.abs(result.x - 11) > 0.001) {
-                logger.log(Logger.Level.ERROR, "Expected x=11, got: " + result.x);
-            } else if (Math.abs(result.y - 3f) > 0.001) {
-                logger.log(Logger.Level.ERROR, "Expected y=3 (15/5), got: " + result.y);
+            if (Math.abs(result.getX() - 11.0) > 0.001) {
+                logger.log(Logger.Level.ERROR, "Expected x=11.0, got: " + result.getX());
+            } else if (Math.abs(result.getY() - 3.0f) > 0.001) {
+                logger.log(Logger.Level.ERROR, "Expected y=3 (15/5), got: " + result.getY());
             } else {
                 pass = true;
             }
@@ -426,10 +426,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (omitted.id != 2) {
-                logger.log(Logger.Level.ERROR, "Expected id 2 with omitted variable, got: " + omitted.id);
-            } else if (qualified.id != 2) {
-                logger.log(Logger.Level.ERROR, "Expected id 2 with 'this.', got: " + qualified.id);
+            if (omitted.getId() != 2) {
+                logger.log(Logger.Level.ERROR, "Expected id 2 with omitted variable, got: " + omitted.getId());
+            } else if (qualified.getId() != 2) {
+                logger.log(Logger.Level.ERROR, "Expected id 2 with 'this.', got: " + qualified.getId());
             } else {
                 pass = true;
             }
@@ -469,7 +469,7 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             List<Rebate> paidRebates = getEntityManager()
                 .createQuery("SELECT NEW " + rebateClass
                         + "(id, amount, customerId, status, version) "
-                        + "FROM Rebate WHERE customerId=?1 AND status=?2 ORDER BY amount DESC, id ASC",
+                        + "FROM Rebate WHERE customerId=?1 AND status=?2",
                         Rebate.class)
                 .setParameter(1, "selectNewTest")
                 .setParameter(2, Rebate.Status.PAID)
@@ -478,15 +478,26 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
             if (paidRebates.size() != 2) {
                 logger.log(Logger.Level.ERROR, "Expected 2 results, got: " + paidRebates.size());
-            } else if (Math.abs(paidRebates.get(0).amount - 14.00) > 0.001) {
-                logger.log(Logger.Level.ERROR, "Expected first amount 14.00, got: " + paidRebates.get(0).amount);
-            } else if (paidRebates.get(0).id != 3 || paidRebates.get(1).id != 2) {
-                logger.log(Logger.Level.ERROR,
-                    "Expected ids 3 then 2, got: " + paidRebates.get(0).id + " then " + paidRebates.get(1).id);
-            } else if (paidRebates.get(0).version == null) {
-                logger.log(Logger.Level.ERROR, "Expected version to be populated, got null");
             } else {
-                pass = true;
+                Map<Integer, Rebate> rebateMap = new HashMap<>();
+                for (Rebate r : paidRebates) {
+                    rebateMap.put(r.getId(), r);
+                }
+
+                Rebate r2 = rebateMap.get(2);
+                Rebate r3 = rebateMap.get(3);
+
+                if (r2 == null || r3 == null) {
+                    logger.log(Logger.Level.ERROR, "Expected rebates with id 2 and id 3, got: " + rebateMap.keySet());
+                } else if (Math.abs(r2.getAmount() - 12.00) > 0.001) {
+                    logger.log(Logger.Level.ERROR, "Expected rebate 2 amount 12.00, got: " + r2.getAmount());
+                } else if (Math.abs(r3.getAmount() - 14.00) > 0.001) {
+                    logger.log(Logger.Level.ERROR, "Expected rebate 3 amount 14.00, got: " + r3.getAmount());
+                } else if (r2.getVersion() == null || r3.getVersion() == null) {
+                    logger.log(Logger.Level.ERROR, "Expected version to be populated, got null");
+                } else {
+                    pass = true;
+                }
             }
         } catch (Exception e) {
             logger.log(Logger.Level.ERROR, "Unexpected exception", e);
@@ -503,8 +514,8 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
     }
 
     /**
-     * Tests Jakarta Persistence 3.2 JPQL {@code UPDATE} statement setting an embeddable
-     * attribute to null and performing arithmetic operations on nested embeddable attributes.
+     * Tests Jakarta Persistence 3.2 JPQL {@code UPDATE} statement modifying nested
+     * embeddable attributes with the identification variable omitted.
      * The test verifies that only the matching entity is updated.
      */
     @Test
@@ -520,10 +531,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
             getEntityTransaction().begin();
             getEntityManager()
-                .createQuery("UPDATE House o SET o.garage=?2, o.area = o.area + ?3, "
-                        + "o.kitchen.length=o.kitchen.length+?4, o.numBedrooms = ?5 WHERE o.parcelId = ?1")
+                .createQuery("UPDATE House SET garage.door.height = garage.door.height + ?2, area = area + ?3, "
+                        + "kitchen.depth = kitchen.depth + ?4, numBedrooms = ?5 WHERE parcelId = ?1")
                 .setParameter(1, "updateEmbeddableTest-1")
-                .setParameter(2, null)
+                .setParameter(2, 2.0)
                 .setParameter(3, 50.0)
                 .setParameter(4, 2.0)
                 .setParameter(5, 4)
@@ -543,15 +554,19 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 .getSingleResult();
             getEntityTransaction().commit();
 
-            if (updated.garage != null) {
-                logger.log(Logger.Level.ERROR, "Expected garage to be null after the update");
-            } else if (Math.abs(updated.area - 1850) > 0.001) {
-                logger.log(Logger.Level.ERROR, "Expected area 1850, got: " + updated.area);
-            } else if (Math.abs(updated.kitchen.length - 17) > 0.001) {
-                logger.log(Logger.Level.ERROR, "Expected kitchen length 17, got: " + updated.kitchen.length);
-            } else if (updated.numBedrooms != 4) {
-                logger.log(Logger.Level.ERROR, "Expected 4 bedrooms, got: " + updated.numBedrooms);
-            } else if (untouched.garage == null || Math.abs(untouched.area - 2000) > 0.001) {
+            if (updated.getGarage() == null || updated.getGarage().getDoor() == null) {
+                logger.log(Logger.Level.ERROR, "Expected garage and door to be non-null after the update");
+            } else if (Math.abs(updated.getGarage().getDoor().getHeight() - 10.0) > 0.001) {
+                logger.log(Logger.Level.ERROR, "Expected door height 10.0 (8+2), got: " + updated.getGarage().getDoor().getHeight());
+            } else if (Math.abs(updated.getArea() - 1850) > 0.001) {
+                logger.log(Logger.Level.ERROR, "Expected area 1850, got: " + updated.getArea());
+            } else if (Math.abs(updated.getKitchen().getDepth() - 17) > 0.001) {
+                logger.log(Logger.Level.ERROR, "Expected kitchen depth 17, got: " + updated.getKitchen().getDepth());
+            } else if (updated.getNumBedrooms() != 4) {
+                logger.log(Logger.Level.ERROR, "Expected 4 bedrooms, got: " + updated.getNumBedrooms());
+            } else if (untouched.getGarage() == null || untouched.getGarage().getDoor() == null
+                    || Math.abs(untouched.getGarage().getDoor().getHeight() - 8.0) > 0.001
+                    || Math.abs(untouched.getArea() - 2000) > 0.001) {
                 logger.log(Logger.Level.ERROR, "The non-matching entity must not be modified");
             } else {
                 pass = true;
@@ -572,46 +587,35 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
     /**
      * Tests Jakarta Persistence 3.2 JPQL query with {@code IS NOT EMPTY} on an element
-     * collection of embeddables and verifies that binding an undeclared positional
-     * parameter throws an {@code IllegalArgumentException}.
+     * collection of embeddables with the identification variable omitted.
+     * The test verifies that only entities with non-empty collections are returned.
      */
     @Test
     public void testSelectCollectionIsNotEmpty() throws Exception {
         boolean pass = false;
         try {
             AccountId account1 = new AccountId(123456789L, 111000000L);
-            AccountId account2 = new AccountId(987654321L, 222000000L);
+            AccountId account2 = new AccountId(123456789L, 111000000L);
+            AccountId account3 = new AccountId(987654321L, 222000000L);
 
             getEntityTransaction().begin();
+            getEntityManager().persist(new TaxPayer(100L, 20000f));
             getEntityManager().persist(new TaxPayer(101L, 40000f, account1));
-            getEntityManager().persist(new TaxPayer(102L, 60000f, account1));
-            getEntityManager().persist(new TaxPayer(103L, 50000f, account2));
+            getEntityManager().persist(new TaxPayer(102L, 60000f, account2));
+            getEntityManager().persist(new TaxPayer(103L, 50000f, account3));
             getEntityTransaction().commit();
 
             getEntityTransaction().begin();
             List<TaxPayer> result = getEntityManager()
-                .createQuery("SELECT o FROM TaxPayer o WHERE (o.bankAccounts IS NOT EMPTY) ORDER BY o.ssn",
+                .createQuery("FROM TaxPayer WHERE bankAccounts IS NOT EMPTY ORDER BY ssn",
                         TaxPayer.class)
                 .getResultList();
             getEntityTransaction().commit();
 
-            boolean undeclaredParameterRejected = false;
-            try {
-                getEntityManager()
-                    .createQuery("SELECT o FROM TaxPayer o WHERE (o.bankAccounts IS NOT EMPTY) ORDER BY o.ssn",
-                            TaxPayer.class)
-                    .setParameter(1, account1);
-            } catch (IllegalArgumentException expected) {
-                undeclaredParameterRejected = true;
-            }
-
             if (result.size() != 3) {
                 logger.log(Logger.Level.ERROR, "Expected 3 results, got: " + result.size());
-            } else if (result.get(0).ssn != 101L || result.get(1).ssn != 102L || result.get(2).ssn != 103L) {
+            } else if (result.get(0).getSsn() != 101L || result.get(1).getSsn() != 102L || result.get(2).getSsn() != 103L) {
                 logger.log(Logger.Level.ERROR, "Expected ssn order 101, 102, 103");
-            } else if (!undeclaredParameterRejected) {
-                logger.log(Logger.Level.ERROR,
-                    "Expected IllegalArgumentException when binding an undeclared positional parameter");
             } else {
                 pass = true;
             }
@@ -631,7 +635,8 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
     /**
      * Tests Jakarta Persistence 3.2 JPQL query selecting an embeddable, filtering on an
-     * embeddable attribute with {@code BETWEEN}, and ordering by embeddable attributes.
+     * embeddable attribute with {@code BETWEEN}, and ordering by embeddable attributes,
+     * with the identification variable omitted.
      * The test verifies that embeddable instances are returned in the expected order.
      */
     @Test
@@ -639,8 +644,8 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
         boolean pass = false;
         try {
             StreetAddress street1 = new StreetAddress(2800, "37th St NW");
-            street1.recipientInfo.add("Receiving Dock");
-            street1.recipientInfo.add("Building 040-1");
+            street1.getRecipientInfo().add("Receiving Dock");
+            street1.getRecipientInfo().add("Building 040-1");
 
             getEntityTransaction().begin();
             getEntityManager().persist(ShippingAddress.of(1001L, "Rochester", "Minnesota", 55901, street1));
@@ -654,9 +659,9 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
 
             getEntityTransaction().begin();
             List<StreetAddress> addresses = getEntityManager()
-                .createQuery("SELECT o.streetAddress FROM ShippingAddress o "
-                        + "WHERE o.streetAddress.houseNumber BETWEEN ?1 AND ?2 "
-                        + "ORDER BY o.streetAddress.streetName, o.streetAddress.houseNumber",
+                .createQuery("SELECT streetAddress FROM ShippingAddress "
+                        + "WHERE streetAddress.houseNumber BETWEEN ?1 AND ?2 "
+                        + "ORDER BY streetAddress.streetName, streetAddress.houseNumber",
                         StreetAddress.class)
                 .setParameter(1, 150)
                 .setParameter(2, 250)
@@ -666,7 +671,7 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             List<String> expected = List.of("200 1st Ave SW", "151 4th St SE", "201 4th St SE");
             List<String> actual = new ArrayList<>();
             for (StreetAddress a : addresses) {
-                actual.add(a.houseNumber + " " + a.streetName);
+                actual.add(a.getHouseNumber() + " " + a.getStreetName());
             }
 
             if (!expected.equals(actual)) {

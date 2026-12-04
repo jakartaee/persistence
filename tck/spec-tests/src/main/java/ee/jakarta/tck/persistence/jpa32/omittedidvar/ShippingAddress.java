@@ -27,16 +27,19 @@ import jakarta.persistence.Id;
 public class ShippingAddress {
 
     @Id
-    public Long id;
+    private Long id;
 
-    public String city;
+    private String city;
 
-    public String state;
+    private String state;
 
     @Embedded
-    public StreetAddress streetAddress;
+    private StreetAddress streetAddress;
 
-    public int zipCode;
+    private int zipCode;
+
+    public ShippingAddress() {
+    }
 
     public static ShippingAddress of(long id, String city, String state, int zipCode,
                                      StreetAddress streetAddress) {
@@ -47,5 +50,45 @@ public class ShippingAddress {
         a.zipCode = zipCode;
         a.streetAddress = streetAddress;
         return a;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public void setCity(String city) {
+        this.city = city;
+    }
+
+    public String getState() {
+        return state;
+    }
+
+    public void setState(String state) {
+        this.state = state;
+    }
+
+    public StreetAddress getStreetAddress() {
+        return streetAddress;
+    }
+
+    public void setStreetAddress(StreetAddress streetAddress) {
+        this.streetAddress = streetAddress;
+    }
+
+    public int getZipCode() {
+        return zipCode;
+    }
+
+    public void setZipCode(int zipCode) {
+        this.zipCode = zipCode;
     }
 }
