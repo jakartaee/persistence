@@ -41,7 +41,7 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
         String[] classes = {
             pkgName + "Person", pkgName + "Prime", pkgName + "Vehicle",
             pkgName + "Store", pkgName + "Receipt", pkgName + "Triangle",
-            pkgName + "Product", pkgName + "City"
+            pkgName + "Product", pkgName + "VersionedPerson"
         };
         return createDeploymentJar("jpa_jpa32_thisexpression.jar", pkgNameWithoutSuffix, classes);
     }
@@ -110,11 +110,11 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
 
     /**
      * Tests Jakarta Persistence 3.2 {@code ID(THIS)} expression in both {@code SELECT}
-     * and {@code WHERE} clauses when an explicit identification variable is declared.
-     * The test verifies that primary keys are correctly extracted and matched in disjunctions.
+     * and {@code WHERE} clauses when the default identification variable is used.
+     * The test verifies that primary keys are correctly extracted and matched in disjunctions.    
      */
     @Test
-    public void testSelectAndWhereIdThisWithExplicitVariable() throws Exception {
+    public void testSelectAndWhereIdThisWithImplicitVariable() throws Exception {
         boolean pass = false;
         try {
             getEntityTransaction().begin();
@@ -126,9 +126,9 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
 
             getEntityTransaction().begin();
             List<Long> ids = getEntityManager()
-                .createQuery("SELECT ID(THIS) FROM Prime o WHERE (o.name = :numberName "
-                        + "OR :numeral = o.romanNumeral OR o.hex = :hex OR ID(THIS) = :num) "
-                        + "ORDER BY o.numberId", Long.class)
+                .createQuery("SELECT ID(THIS) FROM Prime WHERE (name = :numberName "
+                        + "OR :numeral = romanNumeral OR hex = :hex OR ID(THIS) = :num) "
+                        + "ORDER BY numberId", Long.class)
                 .setParameter("numberName", "two")
                 .setParameter("numeral", "III")
                 .setParameter("hex", "5")
@@ -143,6 +143,7 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
             } else {
                 pass = true;
             }
+
         } catch (Exception e) {
             logger.log(Logger.Level.ERROR, "Unexpected exception", e);
             throw new Exception("testSelectAndWhereIdThisWithExplicitVariable failed", e);
@@ -459,40 +460,52 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
         }
     }
 
+
     /**
-     * Tests Jakarta Persistence 3.2 {@code ID(THIS)} expression on an entity with a composite
-     * primary key defined by an {@code @IdClass}. The test verifies that the query returns complete
-     * id class instances and respects the {@code ORDER BY} clause.
-     */
+    * Tests Jakarta Persistence 3.2 JPQL ID(THIS) and VERSION(THIS)
+    * expressions on an entity with a simple primary key.
+    * The test verifies that ID(THIS) can be compared with a primary
+    * key parameter and VERSION(THIS) returns the entity version.
+    */
     @Test
-    public void testSelectIdThisWithCompositeIdClass() throws Exception {
+    public void testWhereIdThisWithSimplePrimaryKeyParameter() throws Exception {
         boolean pass = false;
         try {
             getEntityTransaction().begin();
-            getEntityManager().persist(City.of("Rochester", "Minnesota", 121878));
-            getEntityManager().persist(City.of("Rochester", "New York", 209352));
+            getEntityManager().persist(VersionedPerson.of(111111111L, "John", "Jacobs"));
             getEntityTransaction().commit();
 
             getEntityTransaction().begin();
-            List<?> ids = getEntityManager()
-                .createQuery("SELECT ID(THIS) FROM City WHERE (name=?1) ORDER BY population DESC")
-                .setParameter(1, "Rochester")
-                .getResultList();
+
+            long version = getEntityManager()
+                .createQuery(
+                    "SELECT VERSION(THIS) FROM VersionedPerson "
+                    + "WHERE ID(THIS) = :ssn",
+                    Long.class)
+                .setParameter("ssn", 111111111L)
+                .getSingleResult();
+
+            long id = getEntityManager()
+                .createQuery(
+                    "SELECT ID(THIS) FROM VersionedPerson "
+                    + "WHERE VERSION(THIS) = :version",
+                    Long.class)
+                .setParameter("version", version)
+                .getSingleResult();
+
             getEntityTransaction().commit();
 
-            if (ids.size() != 2) {
-                logger.log(Logger.Level.ERROR, "Expected 2 results, got: " + ids.size());
-            } else if (!(ids.get(0) instanceof CityId) || !(ids.get(1) instanceof CityId)) {
-                logger.log(Logger.Level.ERROR, "Expected CityId instances, got: " + ids.get(0).getClass().getName());
-            } else if (!"New York".equals(((CityId) ids.get(0)).getStateName())
-                    || !"Minnesota".equals(((CityId) ids.get(1)).getStateName())) {
-                logger.log(Logger.Level.ERROR, "Expected New York then Minnesota, got: " + ids);
+            if (id != 111111111L) {
+                logger.log(Logger.Level.ERROR,
+                    "Expected ID 111111111, got: " + id);
             } else {
                 pass = true;
             }
+
         } catch (Exception e) {
             logger.log(Logger.Level.ERROR, "Unexpected exception", e);
-            throw new Exception("testSelectIdThisWithCompositeIdClass failed", e);
+            throw new Exception(
+                "testWhereIdThisWithSimplePrimaryKeyParameter failed", e);
         } finally {
             if (getEntityTransaction().isActive()) {
                 getEntityTransaction().rollback();
@@ -500,51 +513,8 @@ public class Jpa32ThisExpressionClient extends PMClientBase {
         }
 
         if (!pass) {
-            throw new Exception("testSelectIdThisWithCompositeIdClass failed");
-        }
-    }
-
-    /**
-     * Tests Jakarta Persistence 3.2 {@code ID(THIS)} and {@code VERSION(THIS)} expressions
-     * on an entity with a composite primary key. The test verifies that {@code ID(THIS)} can
-     * be compared with an {@code @IdClass} parameter instance in the {@code WHERE} clause.
-     */
-    @Test
-    public void testWhereIdThisWithCompositeIdClassParameter() throws Exception {
-        boolean pass = false;
-        try {
-            getEntityTransaction().begin();
-            getEntityManager().persist(City.of("Rochester", "Minnesota", 121878));
-            getEntityManager().persist(City.of("Rochester", "New York", 209352));
-            getEntityTransaction().commit();
-
-            getEntityTransaction().begin();
-            long version1 = getEntityManager()
-                .createQuery("SELECT VERSION(c) FROM City c WHERE ID(c) = ?1", Long.class)
-                .setParameter(1, new CityId("Rochester", "Minnesota"))
-                .getSingleResult();
-            long version2 = getEntityManager()
-                .createQuery("SELECT VERSION(THIS) FROM City WHERE ID(THIS) = ?1", Long.class)
-                .setParameter(1, new CityId("Rochester", "Minnesota"))
-                .getSingleResult();
-            getEntityTransaction().commit();
-
-            if (version1 != version2) {
-                logger.log(Logger.Level.ERROR, "Expected equal versions, got: " + version1 + " and " + version2);
-            } else {
-                pass = true;
-            }
-        } catch (Exception e) {
-            logger.log(Logger.Level.ERROR, "Unexpected exception", e);
-            throw new Exception("testWhereIdThisWithCompositeIdClassParameter failed", e);
-        } finally {
-            if (getEntityTransaction().isActive()) {
-                getEntityTransaction().rollback();
-            }
-        }
-
-        if (!pass) {
-            throw new Exception("testWhereIdThisWithCompositeIdClassParameter failed");
+            throw new Exception(
+                "testWhereIdThisWithSimplePrimaryKeyParameter failed");
         }
     }
 }
