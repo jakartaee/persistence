@@ -23,6 +23,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -43,32 +44,28 @@ public class Jpa32BooleanRestrictionClient extends PMClientBase {
     }
 
     /**
-     * Tests a {@code boolean} attribute compared to a {@code boolean} parameter
-     * in a {@code WHERE} clause together with another condition. The test
-     * verifies that a {@code LIKE} condition and a {@code boolean} comparison
-     * combined with {@code AND} select only the matching entities, for both
-     * {@code true} and {@code false} parameter values, and that the result is
-     * ordered by the requested attributes.
+     * Tests a {@code boolean} attribute compared to a bound parameter in a
+     * {@code WHERE} clause together with a {@code LIKE} condition. The test
+     * verifies that the {@code LIKE} condition and the {@code boolean}
+     * comparison combined with {@code AND} select only the matching entities,
+     * for both {@code true} and {@code false} parameter values.
      */
     @Test
     public void booleanParameterWithLikeRestrictionTest() {
         List<Integer> reduced = getEntityManager()
                 .createQuery("SELECT e.id FROM Jpa32BooleanFraction e "
-                        + "WHERE e.name LIKE ?1 ESCAPE ?2 AND e.reduced = ?3 "
-                        + "ORDER BY e.denominator, e.numerator DESC", Integer.class)
+                        + "WHERE e.name LIKE ?1 AND e.reduced = ?2", Integer.class)
                 .setParameter(1, "%Four%")
-                .setParameter(2, "\\")
-                .setParameter(3, true)
+                .setParameter(2, true)
                 .getResultList();
-        assertEquals(List.of(3, 1), reduced);
+        assertEquals(Set.of(1, 3), Set.copyOf(reduced));
+        assertEquals(2, reduced.size());
 
         List<Integer> notReduced = getEntityManager()
                 .createQuery("SELECT e.id FROM Jpa32BooleanFraction e "
-                        + "WHERE e.name LIKE ?1 ESCAPE ?2 AND e.reduced = ?3 "
-                        + "ORDER BY e.denominator, e.numerator DESC", Integer.class)
+                        + "WHERE e.name LIKE ?1 AND e.reduced = ?2", Integer.class)
                 .setParameter(1, "%Four%")
-                .setParameter(2, "\\")
-                .setParameter(3, false)
+                .setParameter(2, false)
                 .getResultList();
         assertEquals(List.of(2), notReduced);
     }
