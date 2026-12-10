@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 Contributors to the Eclipse Foundation
+ * Copyright (c) 2025,2026 Contributors to the Eclipse Foundation
  *
  * This program and the accompanying materials are made available under the
  * terms of the Eclipse Public License v. 2.0 which is available at
@@ -133,8 +133,7 @@ public record EntityMapping<T>(@Nonnull Class<T> entityClass,
      * @param entityClass The entity class
      * @param discriminatorColumn The name of the column holding the
      *        {@linkplain jakarta.persistence.DiscriminatorColumn
-     *        discriminator}; a {@code null} value indicates that
-     *        there is no discriminator column.
+     *        discriminator}
      * @param fields Mappings for fields or properties of the entity
      *               and of its entity subclasses
      * @param <T> The entity type
@@ -144,7 +143,12 @@ public record EntityMapping<T>(@Nonnull Class<T> entityClass,
     public static <T> EntityMapping<T> of(@Nonnull Class<T> entityClass,
                                           @Nonnull String discriminatorColumn,
                                           @Nonnull MemberMapping<? extends T>... fields) {
-        return new EntityMapping<>(entityClass, LockModeType.NONE, discriminatorColumn, fields, null);
+        requireNonNull(discriminatorColumn, "discriminatorColumn is required");
+        return new EntityMapping<>(entityClass,
+                                   LockModeType.NONE,
+                                   discriminatorColumn,
+                                   fields,
+                                   null);
     }
 
     /**
