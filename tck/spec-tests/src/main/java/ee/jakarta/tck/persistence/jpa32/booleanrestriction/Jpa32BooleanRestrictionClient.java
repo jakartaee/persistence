@@ -1,0 +1,83 @@
+/*
+ * Copyright (c) 2026 Contributors to the Eclipse Foundation
+ *
+ * This program and the accompanying materials are made available under the
+ * terms of the Eclipse Public License v. 2.0, which is available at
+ * http://www.eclipse.org/legal/epl-2.0.
+ *
+ * This Source Code may also be made available under the following Secondary
+ * Licenses when the conditions for such availability set forth in the
+ * Eclipse Public License v. 2.0 are satisfied: GNU General Public License,
+ * version 2 with the GNU Classpath Exception, which is available at
+ * https://www.gnu.org/software/classpath/license.html.
+ *
+ * SPDX-License-Identifier: EPL-2.0 OR GPL-2.0 WITH Classpath-exception-2.0
+ */
+
+package ee.jakarta.tck.persistence.jpa32.booleanrestriction;
+
+import ee.jakarta.tck.persistence.common.PMClientBase;
+import jakarta.persistence.EntityTransaction;
+import org.jboss.shrinkwrap.api.spec.JavaArchive;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import java.util.List;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+public class Jpa32BooleanRestrictionClient extends PMClientBase {
+
+    public JavaArchive createDeployment() throws Exception {
+        String packageName = Jpa32BooleanRestrictionClient.class.getPackageName();
+        String[] classes = {packageName + ".BooleanFraction"};
+        return createDeploymentJar("jpa_jpa32_booleanrestriction.jar", packageName, classes);
+    }
+
+    @BeforeEach
+    public void setup() throws Exception {
+        super.setup();
+        createDeployment();
+        removeTestData();
+        createTestData();
+    }
+
+    /**
+     * Tests a {@code boolean} attribute compared to a bound parameter in a
+     * {@code WHERE} clause together with a {@code LIKE} condition. The test
+     * verifies that the {@code LIKE} condition and the {@code boolean}
+     * comparison combined with {@code AND} select only the matching entities,
+     * for both {@code true} and {@code false} parameter values.
+     */
+    @Test
+    public void booleanParameterWithLikeRestrictionTest() {
+        List<Integer> reduced = getEntityManager()
+                .createQuery("SELECT e.id FROM Jpa32BooleanFraction e "
+                        + "WHERE e.name LIKE ?1 AND e.reduced = ?2", Integer.class)
+                .setParameter(1, "%Four%")
+                .setParameter(2, true)
+                .getResultList();
+        assertEquals(Set.of(1, 3), Set.copyOf(reduced));
+        assertEquals(2, reduced.size());
+
+        List<Integer> notReduced = getEntityManager()
+                .createQuery("SELECT e.id FROM Jpa32BooleanFraction e "
+                        + "WHERE e.name LIKE ?1 AND e.reduced = ?2", Integer.class)
+                .setParameter(1, "%Four%")
+                .setParameter(2, false)
+                .getResultList();
+        assertEquals(List.of(2), notReduced);
+    }
+
+    private void createTestData() {
+        EntityTransaction transaction = getEntityTransaction();
+        transaction.begin();
+        getEntityManager().persist(new BooleanFraction(1, "One Fourth", 1, 4, true));
+        getEntityManager().persist(new BooleanFraction(2, "Two Fourths", 2, 4, false));
+        getEntityManager().persist(new BooleanFraction(3, "Three Fourths", 3, 4, true));
+        getEntityManager().persist(new BooleanFraction(4, "One Half", 1, 2, true));
+        transaction.commit();
+        getEntityManager().clear();
+    }
+}
