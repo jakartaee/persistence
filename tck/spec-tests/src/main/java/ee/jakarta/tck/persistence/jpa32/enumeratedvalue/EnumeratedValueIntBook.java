@@ -18,8 +18,6 @@ package ee.jakarta.tck.persistence.jpa32.enumeratedvalue;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
@@ -31,7 +29,6 @@ public class EnumeratedValueIntBook {
     @Column(name = "ID")
     private Integer id;
 
-    @Enumerated(EnumType.ORDINAL)
     @Column(name = "CONDITION_CODE")
     private BookCondition condition;
 

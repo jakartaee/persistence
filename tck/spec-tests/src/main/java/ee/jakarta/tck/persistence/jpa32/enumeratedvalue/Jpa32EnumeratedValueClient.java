@@ -68,11 +68,12 @@ public class Jpa32EnumeratedValueClient extends PMClientBase {
 
     /**
      * Tests Jakarta Persistence 3.2 {@code @EnumeratedValue} with an
-     * {@code int} value. The test verifies that an enum mapped with
-     * {@code EnumType.ORDINAL} is stored using the {@code int} field annotated
-     * as the database value, including a negative value, rather than the
-     * ordinal of the enum constant, and that each entity is restored with the
-     * matching enum constant when read back.
+     * {@code int} value. The test verifies that an enum with no explicit
+     * {@code @Enumerated} mapping, which defaults to {@code EnumType.ORDINAL},
+     * is stored using the {@code int} field annotated as the database value,
+     * including a negative value, rather than the ordinal of the enum
+     * constant, and that each entity is restored with the matching enum
+     * constant when read back.
      */
     @Test
     public void enumeratedValueIntTest() {
