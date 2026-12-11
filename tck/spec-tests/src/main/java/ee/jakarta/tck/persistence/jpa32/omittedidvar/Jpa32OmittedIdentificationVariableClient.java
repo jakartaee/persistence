@@ -19,8 +19,10 @@ import java.lang.System.Logger;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.jboss.shrinkwrap.api.spec.JavaArchive;
 import org.junit.jupiter.api.BeforeEach;
@@ -727,8 +729,10 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
                 logger.log(Logger.Level.ERROR, "Expected 1 result, got: " + result.size());
             } else if (result.get(0).getId() != 2001L) {
                 logger.log(Logger.Level.ERROR, "Expected id 2001, got: " + result.get(0).getId());
-            } else if (!List.of("Receiving Dock", "Building 040-1")
-                    .equals(result.get(0).getStreetAddress().getRecipientInfo())) {
+            } else if (result.get(0).getStreetAddress().getRecipientInfo().size() != 2
+                    || !Set.of("Receiving Dock", "Building 040-1")
+                            .equals(new HashSet<>(result.get(0).getStreetAddress().getRecipientInfo()))) {
+                // The list order is not guaranteed without @OrderColumn or @OrderBy
                 logger.log(Logger.Level.ERROR, "Unexpected recipientInfo: "
                         + result.get(0).getStreetAddress().getRecipientInfo());
             } else {
