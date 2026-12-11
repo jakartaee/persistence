@@ -39,10 +39,11 @@ public interface TupleElement<X> {
     Class<? extends X> getJavaType();
 
     /**
-     * Return the alias assigned to the tuple element or null, 
-     * if no alias has been assigned.
+     * Return the alias assigned to the tuple element
+     * or null if no alias has been assigned.
      * @return alias
      */
     @Nullable
     String getAlias();
+
 }

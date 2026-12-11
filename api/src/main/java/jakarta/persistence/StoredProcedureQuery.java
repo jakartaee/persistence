@@ -426,6 +426,33 @@ public interface StoredProcedureQuery extends Query, AutoCloseable {
     StoredProcedureQuery setParameters(@Nonnull Object... arguments);
 
     /**
+     * Bind an argument to a parameter of the stored procedure.
+     * @param argument The argument to bind
+     * @return the same stored procedure instance
+     * @throws IllegalArgumentException if the argument does not
+     *         match a parameter of the stored procedure
+     * @since 4.0
+     */
+    @Nonnull
+    @Override
+    StoredProcedureQuery setArgument(@Nonnull Parameter.Argument<?> argument);
+
+    /**
+     * Bind arguments to the parameters of the stored procedure.
+     * @param arguments The arguments to bind
+     * @return the same stored procedure instance
+     * @throws IllegalArgumentException if the number of arguments
+     *         is not exactly the same as the number of parameters,
+     *         if one of the arguments does not match a parameter of
+     *         the stored procedure, or if multiple arguments are
+     *         provided for the same parameter
+     * @since 4.0
+     */
+    @Nonnull
+    @Override
+    StoredProcedureQuery setArguments(@Nonnull List<? extends Parameter.Argument<?>> arguments);
+
+    /**
      * Set the {@linkplain QueryFlushMode query flush mode} to be
      * used when the query is executed. This flush mode overrides
      * the {@linkplain EntityManager#getFlushMode flush mode type
