@@ -692,4 +692,59 @@ public class Jpa32OmittedIdentificationVariableClient extends PMClientBase {
             throw new Exception("testSelectEmbeddableWithBetweenAndOrderBy failed");
         }
     }
+
+    /**
+     * Tests Jakarta Persistence 3.2 JPQL query with {@code IS NOT EMPTY} on an element
+     * collection that is an attribute of an embeddable, with the identification variable
+     * omitted. The test verifies that only entities whose embedded collection is non-empty
+     * are returned, and that the collection contents are loaded.
+     */
+    @Test
+    public void testSelectEmbeddedCollectionIsNotEmpty() throws Exception {
+        boolean pass = false;
+        try {
+            StreetAddress withRecipients = new StreetAddress(2800, "37th St NW");
+            withRecipients.getRecipientInfo().add("Receiving Dock");
+            withRecipients.getRecipientInfo().add("Building 040-1");
+
+            getEntityTransaction().begin();
+            getEntityManager().persist(ShippingAddress.of(2001L, "Rochester", "Minnesota", 55901, withRecipients));
+            getEntityManager().persist(ShippingAddress.of(2002L, "Rochester", "Minnesota", 55904,
+                new StreetAddress(201, "4th St SE")));
+            getEntityManager().persist(ShippingAddress.of(2003L, "Rochester", "Minnesota", 55902,
+                new StreetAddress(200, "1st Ave SW")));
+            getEntityTransaction().commit();
+
+            getEntityManager().clear();
+            getEntityTransaction().begin();
+            List<ShippingAddress> result = getEntityManager()
+                .createQuery("FROM ShippingAddress WHERE streetAddress.recipientInfo IS NOT EMPTY",
+                        ShippingAddress.class)
+                .getResultList();
+            getEntityTransaction().commit();
+
+            if (result.size() != 1) {
+                logger.log(Logger.Level.ERROR, "Expected 1 result, got: " + result.size());
+            } else if (result.get(0).getId() != 2001L) {
+                logger.log(Logger.Level.ERROR, "Expected id 2001, got: " + result.get(0).getId());
+            } else if (!List.of("Receiving Dock", "Building 040-1")
+                    .equals(result.get(0).getStreetAddress().getRecipientInfo())) {
+                logger.log(Logger.Level.ERROR, "Unexpected recipientInfo: "
+                        + result.get(0).getStreetAddress().getRecipientInfo());
+            } else {
+                pass = true;
+            }
+        } catch (Exception e) {
+            logger.log(Logger.Level.ERROR, "Unexpected exception", e);
+            throw new Exception("testSelectEmbeddedCollectionIsNotEmpty failed", e);
+        } finally {
+            if (getEntityTransaction().isActive()) {
+                getEntityTransaction().rollback();
+            }
+        }
+
+        if (!pass) {
+            throw new Exception("testSelectEmbeddedCollectionIsNotEmpty failed");
+        }
+    }
 }
