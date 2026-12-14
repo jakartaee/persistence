@@ -52,7 +52,7 @@ public class RecordSegment {
     private Point pointB;
 
     @Embeddable
-    public record Point(int x, int y) {
+    public record Point(Integer x, Integer y) {
     }
 
     public RecordSegment() {
