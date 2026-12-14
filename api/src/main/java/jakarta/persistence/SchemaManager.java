@@ -44,6 +44,8 @@ public interface SchemaManager {
 	 *
 	 * @param createSchemas if {@code true}, attempt to create schemas,
 	 *                      otherwise, assume the schemas already exist
+	 *
+	 * @see SchemaManagementAction#CREATE
 	 */
 	void create(boolean createSchemas);
 
@@ -58,6 +60,8 @@ public interface SchemaManager {
 	 *
 	 * @param dropSchemas if {@code true}, drop schemas,
 	 *                    otherwise, leave them be
+	 *
+	 * @see SchemaManagementAction#DROP
 	 */
 	void drop(boolean dropSchemas);
 
@@ -71,6 +75,8 @@ public interface SchemaManager {
 	 *
 	 * @throws SchemaValidationException if a database object is missing or
 	 * does not have the expected definition
+	 *
+	 * @see SchemaManagementAction#VALIDATE
 	 */
 	void validate() throws SchemaValidationException;
 
@@ -95,6 +101,7 @@ public interface SchemaManager {
 	 * and continue.
      *
      * @see PersistenceConfiguration#SCHEMAGEN_LOAD_SCRIPT_SOURCE
+	 * @see SchemaManagementAction#POPULATE
 	 *
 	 * @since 4.0
 	 */
