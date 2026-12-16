@@ -64,12 +64,15 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * protected String getName() { return name; }
  * }
  *
- * <p>The use of {@link java.util.Date}, {@link java.util.Calendar},
+ * @apiNote The use of {@link java.util.Date}, {@link java.util.Calendar},
  * {@link java.sql.Date}, {@link java.sql.Time}, {@link java.sql.Timestamp},
  * {@code Character[]}, or {@code Byte[]} as the type of a basic attribute
- * is now discouraged. Newly written code should use the date/time types
- * defined in the package {@link java.time}, or the primitive array types
- * {@code char[]} and {@code byte[]}.
+ * is now discouraged, and is no longer portable. The persistence provider
+ * is no longer required to treat these types as basic types. Nor is the
+ * provider required to treat an arbitrary Java type implementing
+ * {@link java.io.Serializable} as a basic type. Newly written code should
+ * use the date/time types defined in the package {@link java.time}, or the
+ * primitive array types {@code char[]} and {@code byte[]}.
  *
  * @since 1.0
  */
