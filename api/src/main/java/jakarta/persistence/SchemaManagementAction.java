@@ -44,6 +44,9 @@ public enum SchemaManagementAction {
     DROP,
     /**
      * Drop and then recreate the generated database schema.
+     *
+     * @see SchemaManager#drop(boolean)
+     * @see SchemaManager#create(boolean)
      */
     DROP_AND_CREATE,
     /**
