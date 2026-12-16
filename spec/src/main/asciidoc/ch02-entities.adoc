@@ -1562,9 +1562,14 @@ The following Java types are considered _basic types_:
 - `Date`, `Time`, or `Timestamp` from `java.sql` footnote:[The use of date/time
   types defined in the package `java.sql` is strongly discouraged. Newly written
   programs should use the date/time types defined in `java.time`.],
-- `byte[]` or `char[]`.
-- any Java `enum` type,
-- any other type which implements `java.io.Serializable`.
+- `byte[]` or `char[]`, or
+- any Java `enum` type.
+
+[NOTE]
+Previous versions of this specification required that any Java type
+implementing `java.io.Serializable` be treated as a basic type. This
+is no longer required. Application programs should migrate to the
+use of an auto-applied attribute converter as defined in <<a2999>>.
 
 Persistence for basic types is defined in <<a14205>> and <<a14719>>.
 

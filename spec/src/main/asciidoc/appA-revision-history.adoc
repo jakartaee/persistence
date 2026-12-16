@@ -202,6 +202,8 @@ Removed deprecated support for use of `Byte[]` and `Character[]` as basic types
 
 Deleted `CriteriaBuilder.keys()`, `CriteriaBuilder.values()`
 
+Removed the requirement that serializable types be treated as basic types, since this already had unportable semantics.
+
 ==== Changes to Specification
 
 The definition of the query language moved to the Jakarta Query specification

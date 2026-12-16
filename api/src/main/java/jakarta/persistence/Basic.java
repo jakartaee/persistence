@@ -31,6 +31,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * <ul>
  * <li>a Java primitive type, or wrapper of a primitive type,
  * <li>{@link String},
+ * <li>{@link java.util.UUID}
  * <li>{@link java.math.BigInteger} or {@link java.math.BigDecimal},
  * <li>{@link java.time.LocalDate}, {@link java.time.LocalTime},
  *     {@link java.time.LocalDateTime}, {@link java.time.OffsetTime},
@@ -39,9 +40,8 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * <li>{@link java.util.Date} or {@link java.util.Calendar},
  * <li>{@code java.sql.Date}, {@code java.sql.Time},
  *     or {@code java.sql.Timestamp},
- * <li>{@code byte[]} or {@code char[]},
- * <li>a Java {@code enum} type, or
- * <li>any other {@linkplain java.io.Serializable serializable} type.
+ * <li>{@code byte[]} or {@code char[]}, or
+ * <li>a Java {@code enum} type.
  * </ul>
  *
  * <p>The use of the {@code Basic} annotation is optional for persistent

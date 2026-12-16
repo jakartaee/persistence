@@ -560,7 +560,13 @@ public EmploymentPeriod getEmploymentPeriod() { ... }
 
 The `Basic` annotation is the simplest type of mapping to a database column.
 The `Basic` annotation may be applied to any persistent property or instance
-variable whose type is one of the basic types listed in <<a486>>.
+variable whose type is one of the basic types listed in <<a486>>, or for
+which an attribute converter is available, as defined in <<a2999>>.
+
+[NOTE]
+A persistence provider is permitted to extend the list of basic types with
+additional Java types supported by the provider, but this results in entity
+classes which are not portable between providers.
 
 For the types listed above, the persistence provider must support mappings
 to the column types listed in tables B-2 and B-4 of Appendix B of the
