@@ -641,6 +641,33 @@ public interface TypedQuery<X> extends Query {
     TypedQuery<X> setParameters(@Nonnull Object... arguments);
 
     /**
+     * Bind an argument to a parameter of the query.
+     * @param argument The argument to bind
+     * @return the same query instance
+     * @throws IllegalArgumentException if the argument does
+     *         not match a parameter of the query
+     * @since 4.0
+     */
+    @Nonnull
+    @Override
+    TypedQuery<X> setArgument(@Nonnull Parameter.Argument<?> argument);
+
+    /**
+     * Bind arguments to the parameters of the query.
+     * @param arguments The arguments to bind
+     * @return the same query instance
+     * @throws IllegalArgumentException if the number of arguments
+     *         is not exactly the same as the number of parameters,
+     *         if one of the arguments does not match a parameter of
+     *         the query, or if multiple arguments are provided
+     *         for the same parameter
+     * @since 4.0
+     */
+    @Nonnull
+    @Override
+    TypedQuery<X> setArguments(@Nonnull List<? extends Parameter.Argument<?>> arguments);
+
+    /**
      * Set the {@linkplain QueryFlushMode query flush mode} to be
      * used when the query is executed. This flush mode overrides
      * the {@linkplain EntityManager#getFlushMode flush mode type
