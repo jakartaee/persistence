@@ -96,11 +96,11 @@ public class StaticTypedQueryReference<R>
         this.resultType = resultType;
         this.arguments = List.copyOf(arguments);
         this.entityGraphName = entityGraphName;
-        this.hints = hints;
+        this.hints = new HashMap<>(hints);
         this.options = Set.of(options);
-        for (int index=1; index<=arguments.size(); index++) {
+        for (int index=1; index<=this.arguments.size(); index++) {
             final Integer position =
-                    arguments.get(index - 1).getParameter().getPosition();
+                    this.arguments.get(index - 1).getParameter().getPosition();
             if ( position != null && position != index ) {
                 throw new IllegalArgumentException(
                         "Argument " + index + " has position " + position);
