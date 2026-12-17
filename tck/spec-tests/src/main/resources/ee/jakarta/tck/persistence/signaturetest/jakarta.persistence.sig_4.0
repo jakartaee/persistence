@@ -2631,8 +2631,6 @@ meth public abstract java.lang.Class<? extends {jakarta.persistence.TupleElement
  anno 0 jakarta.annotation.Nonnull()
 meth public abstract java.lang.String getAlias()
  anno 0 jakarta.annotation.Nullable()
-meth public boolean hasAlias(java.lang.String)
- anno 1 jakarta.annotation.Nonnull()
 
 CLSS public abstract interface jakarta.persistence.TypedQuery<%0 extends java.lang.Object>
 innr public abstract interface static Option
