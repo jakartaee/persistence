@@ -250,7 +250,10 @@ public interface CriteriaBuilder {
      * The function is called exactly once, before this method
      * returns, with a new {@link CriteriaQuery} whose only root
      * and selection is the given entity class, and with that
-     * {@link Root}. This method is equivalent to:
+     * {@link Root}. This describes the query as it is passed
+     * to the function, and does not restrict what the function
+     * may do: the function may add roots or change the selection.
+     * This method is equivalent to:
      * {@snippet :
      * CriteriaQuery<T> query = createQuery(entityClass);
      * Root<T> root = query.from(entityClass);

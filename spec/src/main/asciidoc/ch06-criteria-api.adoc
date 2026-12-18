@@ -181,7 +181,8 @@ entity class may be created and customized in one step by passing the
 entity class and a function to the `createQuery` method of
 `CriteriaBuilder`. The function is called with a new `CriteriaQuery`
 object whose only root and selection is the given entity class, and
-with that `Root`.
+with that `Root`. This is the initial state of the query. The function
+is not restricted from adding roots or changing the selection.
 
 [source,java]
 ----
