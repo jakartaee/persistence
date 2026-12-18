@@ -18,7 +18,9 @@
 package jakarta.persistence.criteria;
 
 import jakarta.annotation.Nonnull;
+import jakarta.persistence.EntityHandler;
 import jakarta.persistence.Tuple;
+import jakarta.persistence.TypedQuery;
 
 import java.util.List;
 
@@ -403,4 +405,34 @@ public interface CriteriaQuery<T> extends AbstractQuery<T>, CriteriaSelect<T> {
      */
     @Nonnull
     List<Order> getOrderList();
+
+    /**
+     * Create an instance of {@link TypedQuery} for executing this
+     * criteria query in the given {@link EntityHandler}. This
+     * method is equivalent to {@code handler.createQuery(this)},
+     * and allows a query to be created, customized, and executed
+     * in one expression. For example:
+     * {@snippet :
+     * List<Book> books =
+     *         em.getCriteriaBuilder()
+     *           .createQuery(Book.class, (q, book) ->
+     *                   q.where(book.get(Book_.title).like(pattern))
+     *                    .orderBy(book.get(Book_.title).asc()))
+     *           .executeIn(em)
+     *           .getResultList();
+     * }
+     *
+     * @param handler The entity manager or entity agent in which
+     *                the query is executed
+     * @return An instance of {@link TypedQuery} which may be used
+     *         to execute this query
+     * @throws IllegalArgumentException if this criteria query is
+     *         found to be invalid
+     * @see EntityHandler#createQuery(CriteriaSelect)
+     * @since 4.0
+     */
+    @Nonnull
+    default TypedQuery<T> executeIn(@Nonnull EntityHandler handler) {
+        return handler.createQuery(this);
+    }
 }
