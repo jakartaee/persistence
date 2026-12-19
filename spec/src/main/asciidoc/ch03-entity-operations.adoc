@@ -3218,9 +3218,12 @@ transaction is active:
   an extended or application-managed persistence context, the returned
   entities are managed.
 
-The `execute()` method of `Statement` must not be called without an
-active transaction context. The `executeUpdate()` method of `Query` or
-`TypedQuery` must not be called without an active transaction context.
+The `execute()` method of a `Statement` belonging to an entity manager
+must not be called without an active transaction context. Similarly, the
+`executeUpdate()` method of `Query` or `TypedQuery` belonging to an
+entity manager must not be called without an active transaction context.
+These restrictions do not apply to a `Statement`, `Query`, or `TypedQuery`
+belonging to an entity agent.
 
 Whether a `StoredProcedureQuery` can be invoked without an active
 transaction context is determined by the transactional semantics and

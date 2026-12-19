@@ -244,7 +244,9 @@ public interface Query {
      *         a criteria query
      * @throws TransactionRequiredException if there is 
      *         no transaction or the persistence context has not
-     *         been joined to the transaction
+     *         been joined to the transaction, and this
+     *         {@code Query} object was created by an
+     *         {@link EntityManager}
      * @throws QueryTimeoutException if the statement execution 
      *         exceeds the query timeout value set and only
      *         the statement is rolled back
