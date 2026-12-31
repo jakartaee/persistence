@@ -19,12 +19,12 @@
 
 package jakarta.persistence;
 
+import java.util.List;
+import java.util.Map;
+
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;
 import jakarta.persistence.spi.PersistenceProvider;
-
-import java.util.List;
-import java.util.Map;
 
 import static jakarta.persistence.spi.PersistenceProviderResolverHolder.getPersistenceProviderResolver;
 
