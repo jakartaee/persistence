@@ -5329,7 +5329,7 @@
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1284"></a><font size="1PT">PERSISTENCE:SPEC:1284</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6</font></TD><TD align="left" valign="center"><font size="1PT">Validation can also be achieved by the application
                 calling the validate method of a Validator
                 instance upon an instance of a managed class, as described in
-                the Bean Validation specification
+                the Jakarta Validation specification
             </font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD><TD align="center" valign="center"><font size="1PT">
 <br>
 </font></TD><TD align="center" valign="center"><font size="1PT">false</font></TD><TD align="center" valign="center"><font size="1PT">technology</font></TD><TD align="center" valign="center"><font size="1PT">active</font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD>
@@ -5412,7 +5412,7 @@
                 validation.mode property, or if neither the validation-mode
                 element nor the
                 jakarta.persistence.validation.mode property is specified, and a
-                Bean Validation provider
+                Jakarta Validation provider
                 is present in the environment, the persistence provider must
                 perform the automatic validation of
                 entities
@@ -5654,7 +5654,7 @@
 </TR>
 <TR>
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1480"></a><font size="1PT">PERSISTENCE:SPEC:1480</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.2</font></TD><TD align="left" valign="center"><font size="1PT">If no ValidatorFactory instance is provided by the
-                application, and if a Bean Validation
+                application, and if a Jakarta Validation
                 provider is
                 present in the classpath, the persistence provider must
                 instantiate the ValidatorFactory using the
@@ -14649,7 +14649,7 @@
 </TR>
 <TR>
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1873"></a><font size="1PT">PERSISTENCE:SPEC:1873</font></TD><TD align="center" valign="center"><font size="1PT">9</font></TD><TD align="center" valign="center"><font size="1PT">1</font></TD><TD align="left" valign="center"><font size="1PT">
-                If a Bean Validation provider exists in the container
+                If a Jakarta Validation provider exists in the container
                 environment and the validation- mode NONE is not
                 specified, a ValidatorFactory instance must be made available by
                 the container.
@@ -15459,10 +15459,10 @@
 <TR>
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1906"></a><font size="1PT">PERSISTENCE:SPEC:1906</font></TD><TD align="center" valign="center"><font size="1PT">9</font></TD><TD align="center" valign="center"><font size="1PT">5</font></TD><TD align="left" valign="center"><font size="1PT">
                 If no ValidatorFactory instance is provided by the application,
-                and if a Bean Validation provider is
+                and if a Jakarta Validation provider is
                 present in the classpath, the persistence provider must
                 instantiate the ValidatorFactory using the
-                default bootstrapping approach as defined by the Bean Validation
+                default bootstrapping approach as defined by the Jakarta Validation
                 specification, namely Validation.
                 buildDefaultValidatorFactory().
             </font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD><TD align="center" valign="center"><font size="1PT">

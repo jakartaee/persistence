@@ -111,10 +111,10 @@ Added `getClassTransformer()` and `getClientClassTransformer()` to `PersistenceP
 
 Added `getManagedPackageDescriptors()`, `getManagedModuleDescriptors()`, `getAllClassNames()`, `getAllPackageDescriptors()`, `getAllModuleDescriptors`, and `getDefaultToOneFetchType()` to `PersistenceUnitInfo`
 
-Redefine automatic bean validation. By default, automatic validation
+Redefine automatic Jakarta validation. By default, automatic validation
 is now expected after pre-insert, pre-update and pre-upsert lifecycle
 events instead of previously used pre-persist, pre-update ones.
-Automatic bean validation can be enabled after the following lifecycle
+Automatic Jakarta validation can be enabled after the following lifecycle
 events: pre-persist, pre-merge, pre-remove, pre-delete.
 
 Introduced the requirement to derive additional schema metadata from
