@@ -5315,9 +5315,9 @@
 <TR>
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1283"></a><font size="1PT">PERSISTENCE:SPEC:1283</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6</font></TD><TD align="left" valign="center"><font size="1PT">Managed classes (entities, mapped superclasses, and
                 embeddable classes) may be configured to
-                include Bean Validation constraints. Automatic validation using
+                include Jakarta Validation constraints. Automatic validation using
                 these constraints is achieved by
-                specifying that Jakarta Persistence delegate validation to the Bean
+                specifying that Jakarta Persistence delegate validation to the Jakarta
                 Validation implementation upon the
                 pre-persist, pre-update, and pre-remove
                 entity lifecycle events
@@ -5422,7 +5422,7 @@
 </font></TD><TD align="center" valign="center"><font size="1PT">false</font></TD><TD align="center" valign="center"><font size="1PT">technology</font></TD><TD align="center" valign="center"><font size="1PT">active</font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD>
 </TR>
 <TR>
-<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1289"></a><font size="1PT">PERSISTENCE:SPEC:1289</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.1</font></TD><TD align="left" valign="center"><font size="1PT">If no Bean Validation provider is present in the
+<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1289"></a><font size="1PT">PERSISTENCE:SPEC:1289</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.1</font></TD><TD align="left" valign="center"><font size="1PT">If no Jakarta Validation provider is present in the
                 environment, no lifecycle
                 event validation takes place.
             </font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD><TD align="center" valign="center"><font size="1PT">
@@ -5441,7 +5441,7 @@
 </font></TD><TD align="center" valign="center"><font size="1PT">false</font></TD><TD align="center" valign="center"><font size="1PT">technology</font></TD><TD align="center" valign="center"><font size="1PT">active</font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD>
 </TR>
 <TR>
-<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1291"></a><font size="1PT">PERSISTENCE:SPEC:1291</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.1</font></TD><TD align="left" valign="center"><font size="1PT">It is an error if there is no Bean Validation provider
+<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1291"></a><font size="1PT">PERSISTENCE:SPEC:1291</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.1</font></TD><TD align="left" valign="center"><font size="1PT">It is an error if there is no Jakarta Validation provider
                 present in
                 the environment, and the provider must throw the
                 PersistenceException if the jakarta.persistence.
@@ -5464,7 +5464,7 @@
 </font></TD><TD align="center" valign="center"><font size="1PT">false</font></TD><TD align="center" valign="center"><font size="1PT">technology</font></TD><TD align="center" valign="center"><font size="1PT">active</font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD>
 </TR>
 <TR>
-<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1293"></a><font size="1PT">PERSISTENCE:SPEC:1293</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.2</font></TD><TD align="left" valign="center"><font size="1PT">the default Bean Validation group (the group Default)
+<TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1293"></a><font size="1PT">PERSISTENCE:SPEC:1293</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.2</font></TD><TD align="left" valign="center"><font size="1PT">the default Jakarta Validation group (the group Default)
                 will be validated upon
             </font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD><TD align="center" valign="center"><font size="1PT">
 <br>
@@ -5605,7 +5605,7 @@
 <TR>
 <TD align="center" valign="center"><a name="PERSISTENCE:SPEC:1300"></a><font size="1PT">PERSISTENCE:SPEC:1300</font></TD><TD align="center" valign="center"><font size="1PT">3</font></TD><TD align="center" valign="center"><font size="1PT">6.1.2</font></TD><TD align="left" valign="center"><font size="1PT">It is the responsibility of the persistence provider to
                 pass an instance implementing the
-                jakarta.validation. TraversableResolver interface to the Bean
+                jakarta.validation. TraversableResolver interface to the Jakarta
                 Validation provider by calling
                 ValidatorFactory.
                 usingContext().traversableResolver(tr).getValidator(), where
@@ -5658,7 +5658,7 @@
                 provider is
                 present in the classpath, the persistence provider must
                 instantiate the ValidatorFactory using the
-                default bootstrapping approach defined by the Bean Validation
+                default bootstrapping approach defined by the Jakarta Validation
                 specification [8], namely
                 Validation.buildDefaultValidatorFactory().
             </font></TD><TD align="center" valign="center"><font size="1PT">true</font></TD><TD align="center" valign="center"><font size="1PT">
