@@ -18,7 +18,7 @@ This chapter describes:
   in the database _without_ the use of a persistence context,
 - the use of the second-level cache, and
 - entity listeners and lifecycle callbacks, attribute converters,
-  and integration with Bean Validation.
+  and integration with Jakarta Validation.
 
 === Overview
 
@@ -65,7 +65,7 @@ describes mechanisms for portable configuration of the second-level cache.
 Jakarta Persistence features several mechanisms allowing user-written code
 to react to events occurring within the persistence context. <<a2153>>
 describes entity listeners and lifecycle callback methods for entities.
-<<a2366>> describes support for automatic use of Bean Validation. <<a2397>>
+<<a2366>> describes support for automatic use of Jakarta Validation. <<a2397>>
 describes mechanisms for defining conversions between entity and database
 representations for attributes of basic types.
 

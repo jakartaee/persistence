@@ -44,7 +44,7 @@ public class SeEntityManagerFactoryCreateEntityManagerFactoryClient extends PMCl
 		String pkgNameWithoutSuffix = SeEntityManagerFactoryCreateEntityManagerFactoryClient.class.getPackageName();
 		String pkgName = pkgNameWithoutSuffix + ".";
 		String[] classes = { pkgName + "Member", pkgName + "Member_", pkgName + "Order", pkgName + "Order_" };
-		return createDeploymentJar("jpa_se_entityManagerFactory.jar", pkgNameWithoutSuffix, (String[]) classes);
+		return createDeploymentJar("jpa_se_entityManagerFactory.jar", pkgNameWithoutSuffix, classes);
 
 	}
 
@@ -62,10 +62,10 @@ public class SeEntityManagerFactoryCreateEntityManagerFactoryClient extends PMCl
 
 	/*
 	 * @testName: createEntityManagerFactoryNoBeanValidatorTest
-	 * 
+	 *
 	 * @assertion_ids: PERSISTENCE:SPEC:1291; PERSISTENCE:SPEC:1914;
-	 * 
-	 * @test_Strategy: Instantiate createEntityManagerFactory when there is no Bean
+	 *
+	 * @test_Strategy: Instantiate createEntityManagerFactory when there is no Jakarta
 	 * Validation provider present in the environment
 	 */
 	@Test
@@ -92,9 +92,9 @@ public class SeEntityManagerFactoryCreateEntityManagerFactoryClient extends PMCl
 
 	/*
 	 * @testName: createEntityManagerFactoryStringMapTest
-	 * 
+	 *
 	 * @assertion_ids: PERSISTENCE:JAVADOC:1480;
-	 * 
+	 *
 	 * @test_Strategy: Create an EntityManagerFactory via String,Map
 	 */
 	@Disabled

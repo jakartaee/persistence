@@ -111,7 +111,7 @@ public final class Persistence {
      * Property values specified via the second argument of this method
      * override property values specified in the {@code persistence.xml}
      * file.
-     * 
+     *
      * @param unitName the name of the persistence unit; usually the name
      *                 specified by the {@code name} attribute of the
      *                 {@code <persistence-unit>} element in the
@@ -197,7 +197,7 @@ public final class Persistence {
                 return;
             }
         }
-        
+
         throw new PersistenceException("No Persistence provider to generate schema named " + unitName);
     }
 
@@ -235,12 +235,13 @@ public final class Persistence {
        return new PersistenceUtilImpl();
     }
 
-    
+
     /**
      * Implementation of the {@link PersistenceUtil} interface
      * @since 2.0
      */
     private static class PersistenceUtilImpl implements PersistenceUtil {
+        @Override
         public boolean isLoaded(@Nonnull Object entity, @Nonnull String attributeName) {
             var providers = getPersistenceProviders();
 
@@ -271,6 +272,7 @@ public final class Persistence {
             return true;
         }
 
+        @Override
         public boolean isLoaded(@Nonnull Object entity) {
             for (var provider : getPersistenceProviders()) {
                 switch (provider.getProviderUtil().isLoaded(entity)) {
@@ -564,7 +566,7 @@ public final class Persistence {
     }
 
     /**
-     * Properties used to control the integration with Bean Validation.
+     * Properties used to control the integration with Jakarta Validation.
      * @since 4.0
      */
     public interface ValidationProperties {
